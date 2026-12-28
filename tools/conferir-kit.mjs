@@ -1,14 +1,16 @@
 // Verifica os insumos do projeto. Não instala, transmite nem modifica arquivos.
-import {readFileSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 
-const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const fileUrl = path => new URL('../' + path, import.meta.url);
+const read = path => readFileSync(fileUrl(path), 'utf8');
 const json = path => JSON.parse(read(path));
 const cfg = json('config/padrao.json');
 const perfis = json('config/perfis.json');
 const canais = json('config/canais.json');
 const filme = json('exemplos/loja-001.json');
-const prompt = read('PROMPT_ANTIGRAVITY.md');
+// PROMPT_ANTIGRAVITY.md e .agents/ são locais (no .gitignore) e podem não existir em clones CI.
+const prompt = existsSync(fileUrl('PROMPT_ANTIGRAVITY.md')) ? read('PROMPT_ANTIGRAVITY.md') : null;
 const ids = new Set(canais.map(c => c.id));
 const urls = new Set(canais.map(c => c.url));
 const perfisIds = new Set(perfis.map(p => p.id));
@@ -29,13 +31,13 @@ assert.equal(cfg.auto_publish, false);
 assert.equal(Object.keys(cfg.routes).length, 0);
 for (const c of canais) {
   assert.match(c.url, /^https:\/\/www\.youtube\.com\/channel\/UC[A-Za-z0-9_-]{22}$/);
-  assert(prompt.includes(c.url));
+  if (prompt !== null) assert(prompt.includes(c.url));
   assert(c.canal_destino === false && c.download === false);
 }
 for (const p of perfis) {
   assert.equal(new Set(p.pautas).size, 3);
   assert(p.referencias.every(id => ids.has(id)));
-  assert(p.estrutura && p.direcao && p.regra && prompt.includes(p.nome));
+  assert(p.estrutura && p.direcao && p.regra && (prompt === null || prompt.includes(p.nome)));
 }
 assert.equal(new Set(perfis.flatMap(p => p.pautas)).size,24);
 assert.deepEqual(new Set(perfis.flatMap(p => p.referencias)),ids);
@@ -56,5 +58,7 @@ const antesAds = receita-total+custos.anuncios;
 const saldo = receita-total;
 assert.deepEqual(filme.checagem,{receita_centavos:receita,antes_anuncios_centavos:antesAds,resultado_centavos:saldo,limite_anuncios_pedido_centavos:antesAds/filme.unidades});
 assert.equal(saldo,-11000);
-for (const s of ['LEIA-ME.md','AGENTS.md','.agents/skills/estudio-video/SKILL.md']) assert(read(s).includes('PROMPT_ANTIGRAVITY.md'));
-console.log('Kit validado. 8 perfis, 24 pautas, 16 referências, piloto de 7 cenas. Saldo da simulação de −R$ 110. Sem uploads ou custos externos.');
+for (const s of ['LEIA-ME.md','AGENTS.md','.agents/skills/estudio-video/SKILL.md']) {
+  if (existsSync(fileUrl(s))) assert(read(s).includes('PROMPT_ANTIGRAVITY.md'));
+}
+console.log(`Kit validado${prompt === null ? ' (modo CI sem arquivos locais)' : ''}. 8 perfis, 24 pautas, 16 referências, piloto de 7 cenas. Saldo da simulação de −R$ 110. Sem uploads ou custos externos.`);

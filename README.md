@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github/hero-banner.svg" alt="Estúdio 33 — Sala de Corte: Local-first AI Video Studio & Auto-Clipper" width="100%" />
+  <img src="assets/github/banner-v2.png" alt="Estúdio 33 — Sala de Corte: Local-first AI Video Studio & Auto-Clipper" width="100%" />
 </p>
 
 <h1 align="center">Estúdio 33 · Sala de Corte</h1>
@@ -20,6 +20,7 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Node.js >=22.19 (24 LTS recommended)" src="https://img.shields.io/badge/node-%3E%3D22.19%20%7C%2024%20LTS-2ee59d?style=flat-square&logo=node.js&logoColor=08090b" />
   <img alt="OS Windows macOS Linux Docker" src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-38bdf8?style=flat-square" />
   <img alt="MCP Ready" src="https://img.shields.io/badge/MCP-12%20tools%20(stdio)-e8b85a?style=flat-square" />
@@ -40,6 +41,83 @@
 **Estúdio 33** is a **self-hosted, local-first video production & clipping platform** written in **TypeScript (Node 24 + React + Vite)** with a lightweight **Python bridge** for `aionixOS/Openclip` (`MediaPipe` + `FFmpeg` + `libass`). It turns **topics, scripts, or authorized YouTube URLs** into QA-checked `16:9` and `9:16` MP4 videos ready for **YouTube, YouTube Shorts, TikTok, and Instagram Reels** — with zero mandatory SaaS subscription and zero silent uploads.
 
 > Built for creators, indie media teams, and developers who want **full local ownership, reproducible rendering, honest licensing, and strict opt-in cost/publish controls**.
+
+---
+
+## Live Demo &amp; Visual Showcase
+
+<p align="center">
+  <img src="assets/github/demos/demo-waterfall.gif" alt="Real H.264 render preview — Cinema Editorial Engine v2 Waterfall Bridge" width="88%" /><br/>
+  <sub><em>Actual HyperFrames 1080p30 output rendered locally on CPU — cumulative financial waterfall bridge with lower-third karaoke captions.</em></sub>
+</p>
+
+### Interface Showcase (100% Local Dashboard · `127.0.0.1:4317`)
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/github/demos/ui-studio.png" alt="Estúdio 33 1-Click Studio Dashboard" width="100%" /><br/>
+      <sub><b>1-Click Studio</b> — Open33.tech + Gemini quick start, archetypes &amp; fixed brand watermark</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/github/demos/ui-cinema.png" alt="Cinema 33 — 30 DOP Camera Presets & Hybrid Engines" width="100%" /><br/>
+      <sub><b>Cinema 33</b> — CPU 2.5D, ComfyUI (Wan 2.2 / LTX-2), Higgsfield BYOK &amp; 30 DOP presets</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="assets/github/demos/ui-agent-studio.png" alt="Agent Code Studio — Secure Offline Sandbox" width="100%" /><br/>
+      <sub><b>Agent Code Studio</b> — static security gate + <code>CSP default-src 'none'</code> sandbox</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="assets/github/demos/ui-mcp-api.png" alt="MCP Server & Local REST API v1 Keys" width="100%" /><br/>
+      <sub><b>MCP &amp; API v1</b> — 12 stdio tools, OpenAPI 3.1 &amp; SHA-256 hashed <code>est33_</code> keys</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/github/demos/ui-openclip.png" alt="OpenClip — YouTube to 9:16 Auto-Clipper" width="90%" /><br/>
+  <sub><b>Viral Clips (OpenClip)</b> — Paste an authorized YouTube URL → automatic 9:16 Shorts with MediaPipe tracking or <code>fit_blur_16x9</code> fallback</sub>
+</p>
+
+### Cinema Editorial Engine v2 &amp; 9:16 Output Gallery
+
+<table>
+  <tr>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-hero.png" alt="Metric Hero layout" width="100%" /><br/>
+      <sub><b>metric_hero</b> — KPI &amp; radial gauge</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-waterfall.png" alt="Cumulative Waterfall layout" width="100%" /><br/>
+      <sub><b>waterfall</b> — cumulative bridge</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-timeline.png" alt="Timeline Filmstrip layout" width="100%" /><br/>
+      <sub><b>timeline</b> — centered rail progression</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-flow.png" alt="Map Flow SVG Bezier layout" width="100%" /><br/>
+      <sub><b>map_flow</b> — SVG bezier flow</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-comparison.png" alt="Comparison VS layout" width="100%" /><br/>
+      <sub><b>comparison</b> — dramatic VS split</sub>
+    </td>
+    <td width="33%" align="center">
+      <img src="assets/github/demos/v2-thumbnail.png" alt="Auto-generated YouTube thumbnail" width="100%" /><br/>
+      <sub><b>thumbnail</b> — CTR-ready cover</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/github/demos/openclip-fitblur.png" alt="OpenClip 9:16 vertical short with fit_blur_16x9 and Lato highlight_yellow captions" width="240" /><br/>
+  <sub><b>9:16 Auto-Clip Output</b> — Real <code>fit_blur_16x9</code> fallback + <code>highlight_yellow</code> animated Lato captions (zero third-party watermark)</sub>
+</p>
 
 ---
 
@@ -114,14 +192,14 @@
 **Linux / macOS:**
 ```bash
 git clone https://github.com/AHAESSEDEVE/studio33.git
-cd <YOUR_REPO>
+cd studio33
 ./install.sh                  # add --with-openclip for 9:16 YouTube auto-clipping
 ```
 
 **Windows (PowerShell):**
 ```powershell
 git clone https://github.com/AHAESSEDEVE/studio33.git
-cd <YOUR_REPO>
+cd studio33
 .\install.ps1                 # add -WithOpenClip for 9:16 YouTube auto-clipping
 ```
 

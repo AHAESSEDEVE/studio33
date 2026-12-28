@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github/hero-banner.svg" alt="Estúdio 33 — Sala de Corte" width="100%" />
+  <img src="assets/github/banner-v2.png" alt="Estúdio 33 — Sala de Corte" width="100%" />
 </p>
 
 <h1 align="center">Estúdio 33 · Sala de Corte (PT-BR)</h1>
@@ -19,6 +19,48 @@
 </p>
 
 ---
+
+<p align="center">
+  <a href="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml/badge.svg" /></a>
+  <a href="https://api.open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
+  <img alt="10 idiomas" src="https://img.shields.io/badge/i18n-10%20idiomas-cfc9bc?style=flat-square" />
+</p>
+
+## Demonstrações reais
+
+<p align="center">
+  <img src="assets/github/demos/demo-waterfall.gif" alt="Preview real em H.264 — ponte cumulativa waterfall" width="88%" /><br/>
+  <sub><em>Render real 1080p30 local em CPU via HyperFrames — gráfico waterfall cumulativo com legenda karaokê lower-third.</em></sub>
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-studio.png" width="100%" /><br/><sub><b>Estúdio 1-Click</b> — Open33.tech + Gemini &amp; marca d'água fixa</sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-cinema.png" width="100%" /><br/><sub><b>Cinema 33</b> — 30 presets DOP &amp; motores híbridos</sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-agent-studio.png" width="100%" /><br/><sub><b>Agent Code Studio</b> — sandbox offline com CSP estrito</sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-mcp-api.png" width="100%" /><br/><sub><b>MCP &amp; API v1</b> — 12 tools stdio &amp; OpenAPI 3.1</sub></td>
+  </tr>
+</table>
+
+<table>
+  <tr>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-hero.png" width="100%" /><br/><sub><b>metric_hero</b></sub></td>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-waterfall.png" width="100%" /><br/><sub><b>waterfall</b></sub></td>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-timeline.png" width="100%" /><br/><sub><b>timeline</b></sub></td>
+  </tr>
+  <tr>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-flow.png" width="100%" /><br/><sub><b>map_flow</b></sub></td>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-comparison.png" width="100%" /><br/><sub><b>comparison VS</b></sub></td>
+    <td width="33%" align="center"><img src="assets/github/demos/v2-thumbnail.png" width="100%" /><br/><sub><b>thumbnail</b></sub></td>
+  </tr>
+</table>
+
+<p align="center">
+  <img src="assets/github/demos/openclip-fitblur.png" alt="Short 9:16 real do OpenClip com fit_blur_16x9 e legenda highlight_yellow" width="230" /><br/>
+  <sub><b>OpenClip 9:16</b> — fallback real <code>fit_blur_16x9</code> + legenda animada <code>highlight_yellow</code></sub>
+</p>
 
 ## O que é o Estúdio 33?
 
@@ -51,7 +93,7 @@ Abra **`http://127.0.0.1:4317`** → clique em **`Chaves & Contas`** e conecte *
 ```bash
 npm run build:ts && npm run build:web
 node tools/conferir-kit.mjs
-npm test       # 29 testes isolados (não tocam em dados/ nem no cofre!)
+npm test       # 33 testes isolados (não tocam em dados/ nem no cofre!)
 npm run test:e2e
 ```
 

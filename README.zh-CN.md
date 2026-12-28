@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github/hero-banner.svg" alt="Estúdio 33 — Sala de Corte" width="100%" />
+  <img src="assets/github/banner-v2.png" alt="Estúdio 33 — Sala de Corte" width="100%" />
 </p>
 
 <h1 align="center">Estúdio 33 · 剪辑工坊（简体中文）</h1>
@@ -17,6 +17,23 @@
 </p>
 
 ---
+
+## 实机演示与渲染样张
+
+<p align="center">
+  <img src="assets/github/demos/demo-waterfall.gif" alt="H.264 实机渲染预览 — Cinema Editorial Engine v2 瀑布图" width="88%" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-studio.png" width="100%" /><br/><sub><b>一键工坊 (Studio 1-Click)</b></sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-cinema.png" width="100%" /><br/><sub><b>Cinema 33 · 30 运镜预设</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/v2-hero.png" width="100%" /><br/><sub><b>metric_hero 指标主图</b></sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/v2-waterfall.png" width="100%" /><br/><sub><b>waterfall 累计瀑布图</b></sub></td>
+  </tr>
+</table>
 
 ## 一键安装（支持 Windows / macOS / Linux / Docker）
 

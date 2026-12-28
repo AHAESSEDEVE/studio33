@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/github/hero-banner.svg" alt="Estúdio 33 — Sala de Corte" width="100%" />
+  <img src="assets/github/banner-v2.png" alt="Estúdio 33 — Sala de Corte" width="100%" />
 </p>
 
 <h1 align="center">Estúdio 33 · Sala de Corte (Español)</h1>
@@ -17,6 +17,23 @@
 </p>
 
 ---
+
+## Demostraciones reales
+
+<p align="center">
+  <img src="assets/github/demos/demo-waterfall.gif" alt="Vista previa real H.264 — Cinema Editorial Engine v2" width="88%" />
+</p>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-studio.png" width="100%" /><br/><sub><b>Studio 1-Click</b></sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-cinema.png" width="100%" /><br/><sub><b>Cinema 33 · 30 DOP</b></sub></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="assets/github/demos/v2-hero.png" width="100%" /><br/><sub><b>metric_hero</b></sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/v2-comparison.png" width="100%" /><br/><sub><b>comparison VS</b></sub></td>
+  </tr>
+</table>
 
 ## Instalación en 1 comando (Windows, macOS, Linux, Docker)
 
