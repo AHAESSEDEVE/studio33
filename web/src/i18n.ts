@@ -1,6 +1,6 @@
 import { buildExtraLocales } from './i18n-extra';
 
-export type UiLocale = 'pt-BR' | 'pt-PT' | 'en' | 'es' | 'zh-CN' | 'fr' | 'de' | 'ja' | 'ko' | 'hi';
+export type UiLocale = 'pt-BR' | 'pt-PT' | 'en' | 'es' | 'zh-CN' | 'fr' | 'de' | 'ja' | 'ko' | 'hi' | 'it' | 'ar';
 
 export const LOCALE_OPTIONS: Array<{ code: UiLocale; label: string; short: string }> = [
   { code: 'pt-BR', label: 'Português (BR)', short: 'PT-BR' },
@@ -13,11 +13,17 @@ export const LOCALE_OPTIONS: Array<{ code: UiLocale; label: string; short: strin
   { code: 'ja', label: '日本語', short: 'JA' },
   { code: 'ko', label: '한국어', short: 'KO' },
   { code: 'hi', label: 'हिन्दी', short: 'HI' },
+  { code: 'it', label: 'Italiano', short: 'IT' },
+  { code: 'ar', label: 'العربية (RTL)', short: 'AR' },
 ];
+
+export function isRtlLocale(locale: UiLocale): boolean {
+  return locale === 'ar';
+}
 
 export function normalizeLocale(value: unknown): UiLocale {
   const s = String(value || '').trim();
-  const valid: UiLocale[] = ['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi'];
+  const valid: UiLocale[] = ['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi', 'it', 'ar'];
   if (valid.includes(s as UiLocale)) return s as UiLocale;
   const lo = s.toLowerCase();
   if (lo.startsWith('zh')) return 'zh-CN';
@@ -29,6 +35,8 @@ export function normalizeLocale(value: unknown): UiLocale {
   if (lo.startsWith('ja')) return 'ja';
   if (lo.startsWith('ko')) return 'ko';
   if (lo.startsWith('hi')) return 'hi';
+  if (lo.startsWith('it')) return 'it';
+  if (lo.startsWith('ar')) return 'ar';
   return 'pt-BR';
 }
 

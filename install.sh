@@ -20,4 +20,13 @@ if [ "$NODE_MAJOR" -lt 22 ]; then
   exit 1
 fi
 
+if [ "$(uname -s)" = "Darwin" ] && ! command -v ffmpeg >/dev/null 2>&1; then
+  echo "NOTE (macOS): FFmpeg not found on PATH." >&2
+  if command -v brew >/dev/null 2>&1; then
+    echo "  Recommended: brew install ffmpeg   (see docs/MACOS_SETUP.md for libass & Chromium tips)" >&2
+  else
+    echo "  Install Homebrew from https://brew.sh then run: brew install ffmpeg" >&2
+  fi
+fi
+
 exec node "$ROOT_DIR/scripts/setup.mjs" "$@"

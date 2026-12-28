@@ -964,7 +964,7 @@ export async function runOpenClipYoutubeJob(
     let segments: TranscriptSegment[] = [];
     let transcriptSource = 'none';
     try {
-      const trRes = await runBridge({ action: 'yt_transcript', video_id: videoId, preferred_langs: ['pt-BR', 'pt-PT', 'pt', 'en-US', 'en', 'es', 'zh-Hans', 'zh-CN', 'zh', 'fr', 'de', 'ja', 'ko', 'hi'] }, 45_000);
+      const trRes = await runBridge({ action: 'yt_transcript', video_id: videoId, preferred_langs: ['pt-BR', 'pt-PT', 'pt', 'en-US', 'en', 'es', 'zh-Hans', 'zh-CN', 'zh', 'fr', 'de', 'ja', 'ko', 'hi', 'it', 'ar'] }, 45_000);
       if (trRes.ok && Array.isArray(trRes.segments) && trRes.segments.length > 0) {
         segments = trRes.segments as TranscriptSegment[];
         transcriptSource = `youtube_api:${String(trRes.language || 'auto')}`;

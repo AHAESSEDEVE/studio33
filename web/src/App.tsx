@@ -7,7 +7,7 @@ import { ConfigView, type ConfigSubTab } from './components/ConfigView';
 import { EpisodesView } from './components/EpisodesView';
 import { OpenClipView } from './components/OpenClipView';
 import { CinemaAgentsView } from './components/CinemaAgentsView';
-import { formatTimeLocale, I18N, LOCALE_OPTIONS, normalizeLocale, type UiLocale } from './i18n';
+import { formatTimeLocale, I18N, isRtlLocale, LOCALE_OPTIONS, normalizeLocale, type UiLocale } from './i18n';
 import type { BootstrapData, ProjectItem } from './types';
 
 type TabKey = 'estudio' | 'episodios' | 'openclip' | 'cinema' | 'publicacao' | 'ideias' | 'custos' | 'config';
@@ -217,6 +217,7 @@ export const App: React.FC = () => {
   async function changeLocale(next: UiLocale) {
     setLocale(next);
     document.documentElement.lang = next;
+    document.documentElement.dir = isRtlLocale(next) ? 'rtl' : 'ltr';
     try { window.localStorage.setItem('estudio_locale', next); } catch { /* ignore */ }
     setToast({ msg: `${I18N[next].langChangedMsg}: ${LOCALE_OPTIONS.find((l) => l.code === next)?.label || next}` });
     try {

@@ -51,7 +51,7 @@
 ## 核心亮点
 - **Cinema Editorial Engine v2**：6 种广播级数据动画布局（`metric_hero`、累计瀑布图 `waterfall`、对比 `VS`、贝塞尔流程图 `map_flow`、时间轴 `timeline`、清单 `checklist`）。
 - **Cinema 33（Higgsfield 替代 + 官方 BYOK 接入）**：30 个 DOP 电影运镜预设、持久化角色库（防伪造授权门禁）、免费 CPU 2.5D 引擎、本地 ComfyUI（`Wan 2.2` / `LTX-2` / `LivePortrait`）及 `api.higgsfield.ai` BYOK。
-- **Agent Code Studio + MCP（14 工具）+ API v1（OpenAPI 3.1）**：离线沙箱静态审计 + 严格 `CSP default-src 'none'` + 限流保护 + SHA-256 哈希作用域密钥（6 套模板含 `bar_race` 与 `kpi_ticker`）。
-- **10 种界面语言**：`PT-BR`、`PT-PT`、`EN`、`ES`、`中文`、`FR`、`DE`、`日本語`、`한국어`、`हिन्दी`。
+- **Agent Code Studio + MCP（15 工具）+ API v1（OpenAPI 3.1）+ FCPXML/EDL**：离线沙箱静态审计 + 严格 `CSP default-src 'none'` + 限流保护 + SHA-256 哈希作用域密钥（6 套模板含 `bar_race` 与 `kpi_ticker`）+ 导出 DaVinci Resolve/Final Cut 时间线。
+- **12 种界面语言（含意大利语与阿拉伯语 RTL）**：`PT-BR`、`PT-PT`、`EN`、`ES`、`中文`、`FR`、`DE`、`日本語`、`한국어`、`हिन्दी`、`IT`、`العربية`。
 
 > 如果觉得项目有帮助，欢迎点亮一颗 **⭐ Star** 支持开源本地视频工具生态！

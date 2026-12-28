@@ -37,7 +37,7 @@ export type ModoOperacao = z.infer<typeof ModoOperacaoEnum>;
 export const PrivacidadeEnum = z.enum(['private', 'unlisted', 'public']);
 export type Privacidade = z.infer<typeof PrivacidadeEnum>;
 
-export const IdiomaEnum = z.enum(['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi']);
+export const IdiomaEnum = z.enum(['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi', 'it', 'ar']);
 export type Idioma = z.infer<typeof IdiomaEnum>;
 
 export const PerfilIdEnum = z.enum([

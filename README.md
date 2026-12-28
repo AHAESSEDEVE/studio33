@@ -23,8 +23,8 @@
   <a href="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml/badge.svg" /></a>
   <img alt="Node.js >=22.19 (24 LTS recommended)" src="https://img.shields.io/badge/node-%3E%3D22.19%20%7C%2024%20LTS-2ee59d?style=flat-square&logo=node.js&logoColor=08090b" />
   <img alt="OS Windows macOS Linux Docker" src="https://img.shields.io/badge/OS-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Docker-38bdf8?style=flat-square" />
-  <img alt="MCP Ready" src="https://img.shields.io/badge/MCP-14%20tools%20(stdio)-e8b85a?style=flat-square" />
-  <img alt="10 Languages" src="https://img.shields.io/badge/i18n-10%20languages-cfc9bc?style=flat-square" />
+  <img alt="MCP Ready" src="https://img.shields.io/badge/MCP-15%20tools%20(stdio)-e8b85a?style=flat-square" />
+  <img alt="12 Languages" src="https://img.shields.io/badge/i18n-12%20languages%20(incl.%20RTL)-cfc9bc?style=flat-square" />
   <img alt="Tests 33 passing" src="https://img.shields.io/badge/tests-33%20unit%2Fint%20%2B%20E2E-2ee59d?style=flat-square" />
   <a href="https://open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
   <img alt="License MIT (repo code)" src="https://img.shields.io/badge/license-MIT%20(see%20Remotion%20notice)-cfc9bc?style=flat-square" />
@@ -126,12 +126,12 @@
 - **Cinema Editorial Engine v2 (6 broadcast layouts)** — `metric_hero`, true cumulative **`waterfall`** financial bridge, dramatic **`comparison` VS** split, architectural **`map_flow`** bezier SVG, **`timeline`** filmstrip, and **`checklist`** manifesto — with opening title slates, segmented progress bars, and lower-third karaoke captions.
 - **Cinema 33 (Higgsfield Alternative + BYOK Connector)** — **40 DOP camera presets**, persistent **`Cast & Elements`** store (with anti-deepfake consent gate), zero-GPU **Cinema 2.5D CPU** engine, **ComfyUI** local/self-hosted adapter (`Wan 2.2`, `LTX-2`, `LivePortrait`), and official **`api.higgsfield.ai` BYOK** client (async `request_id`, HMAC `whsec_`, cost-guarded).
 - **Sandboxed Agent Code Studio** — let AI agents **program custom animated HTML/SVG/CSS scenes** (6 procedural templates incl. `bar_race` & `kpi_ticker`) inside a strict offline sandbox (20+ static security rules blocking `fetch`/`eval`/`<base>`/`<foreignObject>`/`@import`/Workers + injected `CSP default-src 'none'`, SHA-256 versioning, Chromium PNG previews).
-- **Native MCP Server + Local REST API v1** — plug **Claude Code, Cursor, VS Code, Codex, or Antigravity** straight into Estúdio 33 via **`node estudio.mjs mcp`** (14 tools, 2 resources, zero external deps) or **`/api/v1/*`** (**OpenAPI 3.1**, rate-limited, `nosniff`, SHA-256 hashed `est33_` Bearer keys).
+- **Native MCP Server + Local REST API v1 + NLE Export** — plug **Claude Code, Cursor, VS Code, Codex, or Antigravity** straight into Estúdio 33 via **`node estudio.mjs mcp`** (15 tools, 2 resources, zero external deps) or **`/api/v1/*`** (**OpenAPI 3.1**, rate-limited, `nosniff`, SHA-256 hashed `est33_` Bearer keys), plus **FCPXML 1.10 / CMX 3600 EDL** export for Final Cut Pro & DaVinci Resolve.
 - **OpusClip-style 9:16 Auto-Clipper (`OpenClip`)** — automatic **`fit_blur_16x9`** fallback for screen recordings/infographics (zero faces), **MediaPipe dynamic face-tracking (`sendcmd`)**, rolling VTT deduplication, and 12 animated `Lato` caption styles (incl. `editorial_mint`, `clean_mono`, `vermilion_pulse`).
 - **9 TTS voice engines under one roof** — commercial studio APIs (`Gemini TTS`, `ElevenLabs v3`, `Cartesia Sonic 3.6`, `OpenAI gpt-4o-mini-tts`, `Fish Audio S1`), free neural online (`Edge Neural` incl. `pt-BR-ThalitaMultilingualNeural`), and 100% offline CPU (`Kokoro-82M`, `Piper`, `eSpeak NG`).
 - **Live Tech & AI viral trend radar** — real-time RSS from **Google News AI (24h)**, **Google News Tech BR**, **Tecnoblog**, **Canaltech**, and **Google Trends BR** with Unicode word-boundary filtering, semantic deduplication, and automatic 15-minute refresh.
 - **Powered by [open33.tech](https://open33.tech) + Gemini** — designed for peak script, copy, visual QA, and natural voice quality using **Open33.tech API** (OpenAI-compatible `https://api.open33.tech/v1/chat/completions`, Pix in BRL without IOF for Brazilian creators) paired with **Gemini API** (`Fenrir` / `Charon` / `Aoede` studio voices + backup AI).
-- **Global cross-platform & 10-language UI** — runs on **Windows, macOS, Linux, and Docker** with **10 interface languages** (`PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어`, `हिन्दी`).
+- **Global cross-platform & 12-language UI (incl. Arabic RTL)** — runs on **Windows, macOS ([Homebrew guide](./docs/MACOS_SETUP.md)), Linux, and Docker** with **12 interface languages** (`PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어`, `हिन्दी`, `IT`, `العربية RTL`).
 
 ---
 

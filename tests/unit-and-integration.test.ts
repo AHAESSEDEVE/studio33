@@ -1602,9 +1602,10 @@ describe('Agent Code Studio, Scoped API v1 Keys e MCP stdio JSON-RPC', () => {
     const init = await handleMcpRpc({ jsonrpc: '2.0', id: 1, method: 'initialize' }) as { result: { protocolVersion: string } };
     assert.equal(init.result.protocolVersion, '2024-11-05');
     const toolsResp = await handleMcpRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) as { result: { tools: Array<{ name: string }> } };
-    assert.equal(toolsResp.result.tools.length, 14);
+    assert.equal(toolsResp.result.tools.length, 15);
     assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_list_caption_styles'));
     assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_render_agent_scene'));
+    assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_export_timeline'));
     const callStyles = await handleMcpRpc({
       jsonrpc: '2.0', id: 21, method: 'tools/call',
       params: { name: 'studio_list_caption_styles', arguments: {} },
@@ -1624,16 +1625,36 @@ describe('Agent Code Studio, Scoped API v1 Keys e MCP stdio JSON-RPC', () => {
   });
 });
 
-describe('Global Scale: 10 idiomas, Higgsfield Download Seguro e ComfyUI /prompt->/history', () => {
-  it('valida 10 idiomas no schema, magic bytes no download Higgsfield e fluxo ComfyUI loopback', async () => {
+describe('Global Scale: 12 idiomas (incl. RTL), NLE FCPXML/EDL, Higgsfield Download Seguro e ComfyUI', () => {
+  it('valida 12 idiomas no schema, export FCPXML/EDL seguro, magic bytes Higgsfield e fluxo ComfyUI loopback', async () => {
     const http = await import('node:http');
     const { IdiomaEnum } = await import('../src/core/schemas.ts');
+    const { buildFcpxml, buildCmx3600Edl } = await import('../src/core/nle-export.ts');
     const { downloadHiggsfieldMediaSafe } = await import('../src/cinema/higgsfield-client.ts');
     const { submitComfyPrompt, pollComfyHistory } = await import('../src/cinema/comfyui-adapter.ts');
 
-    const locales = ['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi'];
+    const locales = ['pt-BR', 'pt-PT', 'en', 'es', 'zh-CN', 'fr', 'de', 'ja', 'ko', 'hi', 'it', 'ar'];
     for (const loc of locales) assert.equal(IdiomaEnum.parse(loc), loc);
-    assert.equal(locales.length, 10);
+    assert.equal(locales.length, 12);
+
+    const tlInput = {
+      projectId: 'demo-ep',
+      title: 'AI & Chips <2026>',
+      fps: 30,
+      width: 1920,
+      height: 1080,
+      clips: [
+        { id: 'c1', name: 'Hook "Shock"', startSec: 0, durationSec: 4.5, note: 'Opening <script>' },
+        { id: 'c2', name: 'Waterfall', startSec: 4.5, durationSec: 8, note: 'Bridge payoff' },
+      ],
+    };
+    const xml = buildFcpxml(tlInput);
+    assert.ok(xml.includes('<fcpxml version="1.10">'));
+    assert.ok(xml.includes('AI &amp; Chips &lt;2026&gt;'));
+    assert.ok(xml.includes('&lt;script&gt;'));
+    assert.ok(!xml.includes('<script>'));
+    const edl = buildCmx3600Edl(tlInput);
+    assert.ok(edl.includes('FCM: NON-DROP FRAME') && edl.includes('001  AX') && edl.includes('002  AX'));
 
     const fakePng = Buffer.concat([Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]), Buffer.alloc(32, 1)]);
     const srv = http.createServer((req, res) => {

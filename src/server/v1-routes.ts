@@ -33,6 +33,7 @@ import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus } from '../core/openclip.ts';
+import { buildCmx3600Edl, buildFcpxml, loadEpisodeTimelineInput } from '../core/nle-export.ts';
 
 // Sliding-window in-memory rate limiter for /api/v1/* (protects local CPU & vault endpoints).
 const RATE_BUCKETS = new Map<string, number[]>();
@@ -72,7 +73,7 @@ export function buildOpenApiSpec(port: number) {
     openapi: '3.1.0',
     info: {
       title: 'Estúdio 33 Local API',
-      version: '1.1.0',
+      version: '1.2.0',
       description: 'Local-first programmable video studio, Cinema 33 dual-engine router (CPU 2.5D / ComfyUI / Higgsfield BYOK), and sandboxed Agent Code Studio API.',
     },
     servers: [{ url: `http://127.0.0.1:${port}` }],
@@ -93,6 +94,7 @@ export function buildOpenApiSpec(port: number) {
       '/api/v1/scenes/preview': { post: { summary: 'Render PNG preview via local Chromium' } },
       '/api/v1/scenes/render': { post: { summary: 'Render approved scene to H.264 MP4 via HyperFrames' } },
       '/api/v1/episodes': { get: { summary: 'List rendered episodes' } },
+      '/api/v1/episodes/export': { post: { summary: 'Export episode timeline to FCPXML 1.10 or CMX 3600 EDL', security: [{ bearerAuth: [] }] } },
       '/api/v1/trends': { get: { summary: 'List cached Tech & AI viral trends' } },
       '/api/v1/openclip/styles': { get: { summary: 'List animated OpenClip 9:16 caption themes', security: [{ bearerAuth: [] }] } },
       '/api/v1/copy': { post: { summary: 'Generate 6 CTR-scored titles and SEO description' } },
@@ -166,7 +168,7 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const disk = getDiskStatus();
     sendJson(res, 200, {
       ok: true,
-      version: '1.1.0',
+      version: '1.2.0',
       storage: { available: disk.available, freeGb: disk.freeGb, totalGb: disk.totalGb, lowSpace: disk.lowSpace },
       counts: { episodes: listEpisodesSummary().length, scenes: listAgentScenes().length, presets: CAMERA_PRESETS.length },
     });
@@ -451,6 +453,28 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const auth = checkV1Auth(req, csrfToken, 'read');
     if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
     sendJson(res, 200, { ok: true, episodes: listEpisodesSummary() });
+    return true;
+  }
+  if (pathname === '/api/v1/episodes/export' && method === 'POST') {
+    const auth = checkV1Auth(req, csrfToken, 'read');
+    if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
+    const body = await readJsonBody(req);
+    try {
+      const epId = String(body.episodeId || '').trim();
+      const fmt = body.format === 'edl' ? 'edl' : 'fcpxml';
+      const tl = loadEpisodeTimelineInput(epId);
+      const content = fmt === 'edl' ? buildCmx3600Edl(tl) : buildFcpxml(tl);
+      sendJson(res, 200, {
+        ok: true,
+        episodeId: epId,
+        format: fmt,
+        mimeType: fmt === 'edl' ? 'text/plain' : 'application/xml',
+        clipCount: tl.clips.length,
+        content,
+      });
+    } catch (err) {
+      sendJson(res, 400, { error: (err as Error).message });
+    }
     return true;
   }
   if (pathname === '/api/v1/trends' && method === 'GET') {

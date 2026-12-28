@@ -30,6 +30,7 @@ import { listSavedViralIdeas } from '../core/trends.ts';
 import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
+import { buildCmx3600Edl, buildFcpxml, loadEpisodeTimelineInput } from '../core/nle-export.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 
 interface JsonRpcReq {
@@ -186,6 +187,19 @@ const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'studio_export_timeline',
+    description: 'Export a local episode timeline as Final Cut Pro / DaVinci Resolve XML (FCPXML 1.10) or CMX 3600 EDL.',
+    inputSchema: {
+      type: 'object',
+      required: ['episodeId'],
+      properties: {
+        episodeId: { type: 'string' },
+        format: { type: 'string', enum: ['fcpxml', 'edl'] },
+      },
+      additionalProperties: false,
+    },
+  },
 ];
 
 function listEpisodesSafe() {
@@ -324,6 +338,20 @@ export async function dispatchMcpTool(name: string, args: Record<string, unknown
     const rendered = await renderAgentSceneToMp4(sceneId);
     logAudit(db, 'mcp_agent', 'agent_scene_rendered', { id: sceneId });
     return rendered;
+  }
+  if (name === 'studio_export_timeline') {
+    const epId = String(args.episodeId || '').trim();
+    const fmt = args.format === 'edl' ? 'edl' : 'fcpxml';
+    const tl = loadEpisodeTimelineInput(epId);
+    const content = fmt === 'edl' ? buildCmx3600Edl(tl) : buildFcpxml(tl);
+    return {
+      ok: true,
+      episodeId: epId,
+      format: fmt,
+      mimeType: fmt === 'edl' ? 'text/plain' : 'application/xml',
+      clipCount: tl.clips.length,
+      content,
+    };
   }
   throw new Error(`Unknown MCP tool: ${name}`);
 }

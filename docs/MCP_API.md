@@ -17,13 +17,15 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 }
 ```
 
-### Tools exposed
+### Tools exposed (15)
 - `studio_status` — disk free space, active AI engine, Cinema 33 engines, counts
 - `studio_list_camera_presets` — 40 DOP camera presets (lens, aperture, curves)
 - `studio_list_cast` / `studio_save_cast` — persistent character/location/prop personas (anti-deepfake consent enforced)
 - `studio_estimate_shot` — cost estimator across `cinema_25d_cpu`, `comfyui_local`, `higgsfield_cloud`
 - `studio_create_agent_scene` — create/generate a sandboxed offline HTML/SVG/CSS HyperFrames scene (static security gate + strict CSP)
-- `studio_list_agent_scenes` / `studio_audit_agent_scene`
+- `studio_list_agent_scenes` / `studio_audit_agent_scene` / `studio_render_agent_scene`
+- `studio_list_caption_styles` — 12 animated Lato/libass caption themes
+- `studio_export_timeline` — export local episode to FCPXML 1.10 or CMX 3600 EDL
 - `studio_list_episodes`, `studio_get_trends`, `studio_generate_copy`, `studio_suggest_clips`
 
 ## 2. Local REST API v1 (`http://127.0.0.1:4317/api/v1/*`)
@@ -47,6 +49,9 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 | `POST` | `/api/v1/scenes` | `scenes:write` | Save audited custom HTML scene |
 | `POST` | `/api/v1/scenes/generate` | `scenes:write` | Procedural or AI-coded scene |
 | `POST` | `/api/v1/scenes/preview` | `scenes:write` | Render Chromium preview PNG |
+| `POST` | `/api/v1/scenes/render` | `scenes:write` | Render H.264 MP4 via HyperFrames |
+| `GET` | `/api/v1/openclip/styles` | `read` | 12 animated OpenClip 9:16 caption themes |
 | `GET` | `/api/v1/episodes` | `read` | Episodes list |
+| `POST` | `/api/v1/episodes/export` | `read` | Export episode timeline (`fcpxml` / `edl`) |
 | `GET` | `/api/v1/trends` | `read` | Live Tech & AI trends |
 | `POST` | `/api/v1/copy` | `read` | CTR titles & SEO copy |
