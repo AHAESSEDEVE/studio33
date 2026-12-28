@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-THIRD-PARTY LICENSE NOTICE
-
-The MIT License above applies strictly to this repository's own source code.
-Optional and integrated dependencies carry their own licenses, notably:
-
-- Remotion (`remotion`, `@remotion/cli`, `@remotion/renderer`): Source-available
-  Remotion License. Free for individuals and small teams (up to 3 people);
-  larger commercial organizations require a Remotion Company License.
-  See https://www.remotion.dev/license for exact terms.
-- HyperFrames, Three.js, React, Zod, Playwright, FFmpeg, yt-dlp, MediaPipe,
-  Kokoro, Piper, and aionixOS/Openclip (MIT, cloned separately into vendor/):
-  governed by their respective upstream licenses.

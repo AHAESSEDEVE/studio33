@@ -97,4 +97,4 @@ npm test       # 33 testes isolados (não tocam em dados/ nem no cofre!)
 npm run test:e2e
 ```
 
-Código próprio sob licença **MIT** ([LICENSE](./LICENSE)). Dependências opcionais como **Remotion** seguem a licença própria da Remotion (grátis para indivíduos e equipes de até 3 pessoas; empresas maiores precisam de licença comercial). Consulte o [README em inglês](./README.md) para matriz comparativa, FAQ e detalhes técnicos completos.
+Código próprio sob licença **MIT** ([LICENSE](./LICENSE)). Dependências opcionais como **Remotion** seguem sua própria licença (veja [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)): grátis para indivíduos e equipes de até 3 pessoas; empresas maiores precisam de licença comercial. Consulte o [README em inglês](./README.md) para matriz comparativa, FAQ e detalhes técnicos completos.

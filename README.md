@@ -294,7 +294,7 @@ No. It is a vision-language (text + image → text) model used for scripts, copy
 Yes — the dashboard binds strictly to `127.0.0.1`, validates exact `Origin`/`Host`, requires a per-session CSRF token (`X-Estudio-Token`) on mutating routes, stores secrets in an `AES-256-GCM` encrypted file (`0600`) or OS keyring, redacts tokens in logs/errors, blocks HTTP 302 SSRF redirects in RSS fetches, and defaults to `dry_run` + `paid_budget_brl: 0`. Test suites run in isolated temp directories (`tests/run-isolated.mjs`) so they never overwrite your real vault.
 
 **How does licensing work with Remotion?**
-This repository's own source code is **MIT licensed**. However, optional `remotion` / `@remotion/*` dependencies use the **Remotion License** (free for individuals and companies with up to 3 people; larger organizations require a commercial license from Remotion). Review [remotion.dev/license](https://www.remotion.dev/license) before commercial deployment.
+This repository's own source code is **MIT licensed** ([`LICENSE`](./LICENSE)). However, optional `remotion` / `@remotion/*` dependencies use the **Remotion License** (free for individuals and companies with up to 3 people; larger organizations require a commercial license from Remotion). Review [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) and [remotion.dev/license](https://www.remotion.dev/license) before commercial deployment.
 
 ---
 
