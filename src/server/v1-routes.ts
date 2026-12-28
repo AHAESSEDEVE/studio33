@@ -32,7 +32,7 @@ import { listSavedViralIdeas } from '../core/trends.ts';
 import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
-import { getDiskStatus, getOpenClipStatus } from '../core/openclip.ts';
+import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus } from '../core/openclip.ts';
 
 // Sliding-window in-memory rate limiter for /api/v1/* (protects local CPU & vault endpoints).
 const RATE_BUCKETS = new Map<string, number[]>();
@@ -463,7 +463,8 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const auth = checkV1Auth(req, csrfToken, 'read');
     if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
     const st = await getOpenClipStatus();
-    sendJson(res, 200, { ok: true, count: st.captionStyles.length, styles: st.captionStyles });
+    const styles = st.captionStyles.length > 0 ? st.captionStyles : DEFAULT_CAPTION_STYLES;
+    sendJson(res, 200, { ok: true, count: styles.length, styles });
     return true;
   }
   if (pathname === '/api/v1/copy' && method === 'POST') {

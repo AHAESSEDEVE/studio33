@@ -447,6 +447,21 @@ export async function getOpenClipStatus(forceRefresh = false): Promise<OpenClipS
   }
 }
 
+export const DEFAULT_CAPTION_STYLES: OpenClipCaptionStyle[] = [
+  { id: 'tiktok_style', name: 'TikTok Style', animation: 'highlight' },
+  { id: 'highlight_yellow', name: 'Highlight Yellow', animation: 'highlight' },
+  { id: 'yellow_bold', name: 'Yellow Bold', animation: 'word_by_word' },
+  { id: 'neon_green', name: 'Neon Green', animation: 'highlight' },
+  { id: 'classic_white', name: 'Classic White', animation: 'word_by_word' },
+  { id: 'white_box', name: 'White Box', animation: 'word_by_word' },
+  { id: 'purple_glow', name: 'Purple Glow', animation: 'word_by_word' },
+  { id: 'viral_word', name: 'Viral Word', animation: 'one_word' },
+  { id: 'minimal_clean', name: 'Minimal Clean', animation: 'word_by_word' },
+  { id: 'editorial_mint', name: 'Editorial Mint', animation: 'highlight' },
+  { id: 'clean_mono', name: 'Clean Mono', animation: 'word_by_word' },
+  { id: 'vermilion_pulse', name: 'Vermilion Pulse', animation: 'highlight' },
+];
+
 export function getOpenClipStatusSyncSnapshot(): OpenClipStatus {
   if (cachedStatus) {
     return {
@@ -468,20 +483,7 @@ export function getOpenClipStatusSyncSnapshot(): OpenClipStatus {
       blaze_face_short_range: existsSync(join(OPENCLIP_BACKEND_DIR, 'blaze_face_short_range.tflite')),
       face_landmarker: existsSync(join(OPENCLIP_BACKEND_DIR, 'face_landmarker.task')),
     },
-    captionStyles: [
-      { id: 'tiktok_style', name: 'TikTok Style', animation: 'highlight' },
-      { id: 'highlight_yellow', name: 'Highlight Yellow', animation: 'highlight' },
-      { id: 'yellow_bold', name: 'Yellow Bold', animation: 'word_by_word' },
-      { id: 'neon_green', name: 'Neon Green', animation: 'highlight' },
-      { id: 'classic_white', name: 'Classic White', animation: 'word_by_word' },
-      { id: 'white_box', name: 'White Box', animation: 'word_by_word' },
-      { id: 'purple_glow', name: 'Purple Glow', animation: 'word_by_word' },
-      { id: 'viral_word', name: 'Viral Word', animation: 'one_word' },
-      { id: 'minimal_clean', name: 'Minimal Clean', animation: 'word_by_word' },
-      { id: 'editorial_mint', name: 'Editorial Mint', animation: 'highlight' },
-      { id: 'clean_mono', name: 'Clean Mono', animation: 'word_by_word' },
-      { id: 'vermilion_pulse', name: 'Vermilion Pulse', animation: 'highlight' },
-    ],
+    captionStyles: [...DEFAULT_CAPTION_STYLES],
     running: clipProgress.running,
     runningEpisodeId: clipProgress.target,
     lastError: clipProgress.lastError,

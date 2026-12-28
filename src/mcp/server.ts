@@ -29,7 +29,7 @@ import {
 import { listSavedViralIdeas } from '../core/trends.ts';
 import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
-import { getDiskStatus, getOpenClipStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
+import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 
 interface JsonRpcReq {
@@ -315,7 +315,8 @@ export async function dispatchMcpTool(name: string, args: Record<string, unknown
   }
   if (name === 'studio_list_caption_styles') {
     const status = await getOpenClipStatus();
-    return { count: status.captionStyles.length, styles: status.captionStyles };
+    const styles = status.captionStyles.length > 0 ? status.captionStyles : DEFAULT_CAPTION_STYLES;
+    return { count: styles.length, styles };
   }
   if (name === 'studio_render_agent_scene') {
     const sceneId = String(args.id || '').trim();
