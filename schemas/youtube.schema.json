@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "projeto_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "publicavel": {
+      "type": "boolean"
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "descricao": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "categoria_id": {
+      "default": "27",
+      "type": "string"
+    },
+    "idioma_padrao": {
+      "default": "pt-BR",
+      "type": "string"
+    },
+    "capitulos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tempo": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "tempo",
+          "titulo"
+        ]
+      }
+    },
+    "creditos": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "divulgacao_comercial": {
+      "default": false,
+      "type": "boolean"
+    },
+    "publico_infantil": {
+      "default": false,
+      "type": "boolean"
+    },
+    "conteudo_sintetico_realista": {
+      "default": false,
+      "type": "boolean"
+    },
+    "notificar_inscritos": {
+      "default": false,
+      "type": "boolean"
+    },
+    "privacidade": {
+      "default": "private",
+      "type": "string",
+      "enum": [
+        "private",
+        "unlisted",
+        "public"
+      ]
+    },
+    "publish_at_utc": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "publish_at_brt": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "canal_destino_id": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "capas_opcoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "capa_selecionada": {
+      "type": "string"
+    },
+    "texto_acessibilidade": {
+      "type": "string"
+    },
+    "aviso_teste_ab": {
+      "default": "Teste A/B real depende do YouTube Studio; três miniaturas originais exportadas prontas.",
+      "type": "string"
+    }
+  },
+  "required": [
+    "projeto_id",
+    "publicavel",
+    "titulo",
+    "descricao",
+    "tags",
+    "capitulos",
+    "creditos",
+    "capas_opcoes",
+    "capa_selecionada",
+    "texto_acessibilidade"
+  ]
+}

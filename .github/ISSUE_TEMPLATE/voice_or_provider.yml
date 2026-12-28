@@ -1,0 +1,27 @@
+name: New Voice / AI Provider
+description: Propose a new opt-in TTS voice engine, LLM provider, or social connector
+labels: ["integration"]
+body:
+  - type: input
+    id: provider
+    attributes:
+      label: Provider name & official docs URL
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - TTS Voice Engine
+        - AI Text / Vision-Language Model
+        - Publishing Platform
+        - Viral Trends RSS Source
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Auth, pricing & license notes
+    validations:
+      required: true

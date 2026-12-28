@@ -1,0 +1,136 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ordem": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "funcao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "janela_estimada": {
+      "type": "string"
+    },
+    "inicio_quadros": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "duracao_quadros": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "duracao_audio_s": {
+      "type": "number",
+      "minimum": 0
+    },
+    "texto_falado": {
+      "type": "string",
+      "minLength": 1
+    },
+    "texto_tela": {
+      "default": "",
+      "type": "string"
+    },
+    "ativo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fonte_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "classificacao_numero": {
+      "default": "hipotetico",
+      "type": "string",
+      "enum": [
+        "documentado",
+        "calculado",
+        "hipotetico",
+        "ficcao",
+        "nao_aplicavel"
+      ]
+    },
+    "enquadramento": {
+      "type": "string",
+      "minLength": 1
+    },
+    "luz": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estado_inicial": {
+      "type": "string",
+      "minLength": 1
+    },
+    "acao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "estado_final": {
+      "type": "string",
+      "minLength": 1
+    },
+    "camera": {
+      "type": "string",
+      "minLength": 1
+    },
+    "continuidade": {
+      "type": "string",
+      "minLength": 1
+    },
+    "transicao": {
+      "type": "string",
+      "minLength": 1
+    },
+    "audio_arquivo": {
+      "type": "string"
+    },
+    "hash_insumo": {
+      "type": "string"
+    },
+    "simulacao_rotulo": {
+      "default": false,
+      "type": "boolean"
+    },
+    "gerada_por_ia_hipotese": {
+      "default": false,
+      "type": "boolean"
+    },
+    "visual_spec": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    }
+  },
+  "required": [
+    "id",
+    "ordem",
+    "funcao",
+    "inicio_quadros",
+    "duracao_quadros",
+    "duracao_audio_s",
+    "texto_falado",
+    "ativo",
+    "fonte_id",
+    "enquadramento",
+    "luz",
+    "estado_inicial",
+    "acao",
+    "estado_final",
+    "camera",
+    "continuidade",
+    "transicao"
+  ]
+}

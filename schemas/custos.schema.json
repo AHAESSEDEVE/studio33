@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "projeto_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "moeda": {
+      "default": "BRL",
+      "type": "string"
+    },
+    "teto_externo_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_estimado_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_reservado_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_realizado_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "total_externo_realizado_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "escopo": {
+            "type": "string",
+            "enum": [
+              "cena",
+              "episodio",
+              "canal"
+            ]
+          },
+          "referencia_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "compra",
+              "prestador",
+              "licenca",
+              "locucao",
+              "computacao",
+              "horas_proprias",
+              "servico_api"
+            ]
+          },
+          "descricao": {
+            "type": "string",
+            "minLength": 1
+          },
+          "moeda": {
+            "default": "BRL",
+            "type": "string"
+          },
+          "estimado_centavos": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "reservado_centavos": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "realizado_centavos": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9007199254740991
+          },
+          "externo_pago": {
+            "default": false,
+            "type": "boolean"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "escopo",
+          "referencia_id",
+          "categoria",
+          "descricao",
+          "estimado_centavos",
+          "reservado_centavos",
+          "realizado_centavos",
+          "timestamp"
+        ]
+      }
+    }
+  },
+  "required": [
+    "projeto_id",
+    "teto_externo_centavos",
+    "total_estimado_centavos",
+    "total_reservado_centavos",
+    "total_realizado_centavos",
+    "total_externo_realizado_centavos",
+    "itens"
+  ]
+}

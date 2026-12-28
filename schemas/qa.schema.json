@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "projeto_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aprovado_objetivo": {
+      "type": "boolean"
+    },
+    "impede_envio": {
+      "type": "boolean"
+    },
+    "executado_em": {
+      "type": "string"
+    },
+    "motor_render_efetivo": {
+      "type": "string"
+    },
+    "motor_tts_efetivo": {
+      "type": "string"
+    },
+    "ffprobe_master": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {}
+    },
+    "ffprobe_vertical": {
+      "anyOf": [
+        {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {}
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "loudness_lufs": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "true_peak_dbtp": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "codigo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "nivel": {
+            "type": "string",
+            "enum": [
+              "erro",
+              "aviso",
+              "info"
+            ]
+          },
+          "passou": {
+            "type": "boolean"
+          },
+          "mensagem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "evidencia": {
+            "type": "string"
+          },
+          "falso_positivo_possivel": {
+            "default": false,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "codigo",
+          "nivel",
+          "passou",
+          "mensagem"
+        ]
+      }
+    }
+  },
+  "required": [
+    "projeto_id",
+    "aprovado_objetivo",
+    "impede_envio",
+    "executado_em",
+    "motor_render_efetivo",
+    "motor_tts_efetivo",
+    "ffprobe_master",
+    "ffprobe_vertical",
+    "loudness_lufs",
+    "true_peak_dbtp",
+    "checks"
+  ]
+}

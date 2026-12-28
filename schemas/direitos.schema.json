@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "projeto_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "itens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "origem": {
+            "type": "string",
+            "minLength": 1
+          },
+          "titular": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licenca": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uso_permitido": {
+            "type": "object",
+            "properties": {
+              "aquisicao": {
+                "type": "boolean"
+              },
+              "analise": {
+                "type": "boolean"
+              },
+              "transformacao": {
+                "type": "boolean"
+              },
+              "processamento_externo": {
+                "type": "boolean"
+              },
+              "uso_comercial": {
+                "type": "boolean"
+              },
+              "publicacao": {
+                "type": "boolean"
+              },
+              "imagem_pessoas": {
+                "default": false,
+                "type": "boolean"
+              },
+              "audio_pessoas": {
+                "default": false,
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "aquisicao",
+              "analise",
+              "transformacao",
+              "processamento_externo",
+              "uso_comercial",
+              "publicacao"
+            ]
+          },
+          "comprovante": {
+            "type": "string",
+            "minLength": 1
+          },
+          "exige_credito": {
+            "type": "boolean"
+          },
+          "texto_credito": {
+            "default": "",
+            "type": "string"
+          },
+          "prazo_validade": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "restricoes_territoriais": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hash_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "substituido_por": {
+            "default": null,
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "default": "aprovado",
+            "type": "string",
+            "enum": [
+              "aprovado",
+              "somente_analise",
+              "bloqueado",
+              "substituido"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "origem",
+          "titular",
+          "licenca",
+          "uso_permitido",
+          "comprovante",
+          "exige_credito",
+          "hash_sha256"
+        ]
+      }
+    },
+    "pendencias": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "projeto_id",
+    "itens"
+  ]
+}

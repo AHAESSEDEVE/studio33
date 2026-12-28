@@ -1,0 +1,67 @@
+{
+  "name": "estudio-video",
+  "version": "1.0.0",
+  "description": "Local-first AI video studio and OpusClip-style 9:16 auto-clipper for YouTube, Shorts, TikTok, and Instagram Reels (TypeScript, React, FFmpeg, HyperFrames/Remotion, MediaPipe, 9 TTS engines).",
+  "license": "MIT",
+  "keywords": [
+    "ai-video-studio",
+    "open-source-higgsfield-alternative",
+    "higgsfield-api",
+    "opus-clip-alternative",
+    "mcp-server",
+    "video-clipper",
+    "youtube-shorts",
+    "faceless-youtube",
+    "dark-channel",
+    "comfyui",
+    "wan-2-2",
+    "mediapipe",
+    "ffmpeg",
+    "remotion",
+    "hyperframes",
+    "tts",
+    "tiktok",
+    "instagram-reels",
+    "local-first",
+    "open33-tech",
+    "typescript"
+  ],
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "start": "node estudio.mjs painel",
+    "mcp": "node estudio.mjs mcp",
+    "doctor": "node estudio.mjs doctor",
+    "build:web": "vite build",
+    "build:ts": "tsc --noEmit",
+    "dev:web": "vite",
+    "cli": "tsx src/cli/index.ts",
+    "test": "node tests/run-isolated.mjs",
+    "test:e2e": "node tests/run-isolated.mjs e2e"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "hyperframes": "0.10.79",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "24.10.0",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "playwright-core": "1.66.1",
+    "tsx": "4.23.16",
+    "typescript": "5.9.3",
+    "vite": "8.4.6"
+  }
+}

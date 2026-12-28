@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Estúdio 33 (Sala de Corte)"
+message: "If you reference this software, please cite it using the metadata below."
+type: software
+authors:
+  - name: "Estúdio 33 Contributors"
+license: MIT
+repository-code: "https://github.com/<YOUR_USER>/<YOUR_REPO>"
+keywords:
+  - ai-video-studio
+  - opus-clip-alternative
+  - youtube-shorts
+  - faceless-video
+  - mediapipe
+  - ffmpeg
+  - remotion
+  - hyperframes
+  - tts
+  - local-first
+  - typescript
+abstract: >-
+  Local-first, open-source AI video studio and 9:16 auto-clipper for YouTube,
+  Shorts, TikTok, and Instagram Reels built with TypeScript, React, FFmpeg,
+  HyperFrames/Remotion, 9 TTS engines, live Tech & AI trend discovery, and an
+  integrated aionixOS/Openclip Python bridge.

@@ -1,0 +1,142 @@
+[
+  {
+    "id": "consumo",
+    "nome": "Produtos, comércio e fraudes",
+    "duracao": "12–18 min",
+    "estrutura": "Teste ou documento → hipótese alternativa → comparação → decisão de compra",
+    "direcao": "Bancada, etiquetas de preço, tela dividida, fotos próprias, placar com unidades.",
+    "regra": "Exigir evidência real para “comprei”, “abri” e “testei”. Sem amostra, comparar ofertas e documentos, sem dar veredito sobre desempenho.",
+    "pautas": [
+      "Três lojas usam a mesma foto. Como conferir o que vem na caixa?",
+      "Quanto custa o frete que aparece como grátis?",
+      "Teste de microfones sem mostrar os preços"
+    ],
+    "referencias": [
+      "fri",
+      "md",
+      "esc",
+      "testt",
+      "pf",
+      "meg"
+    ]
+  },
+  {
+    "id": "ciencia",
+    "nome": "Ciência e experimentos",
+    "duracao": "9–16 min",
+    "estrutura": "Palpite → variável de controle → resultado ou simulação → explicação",
+    "direcao": "Demonstração macro, controles lado a lado, gráfico progressivo e unidades.",
+    "regra": "Diferenciar medição, cálculo e animação. Não encenar experimento e chamar de prova.",
+    "pautas": [
+      "O que muda quando você dobra o tamanho de um cubo?",
+      "Por que um vídeo a 60 fps nem sempre fica mais nítido?",
+      "Por que dois arquivos iguais podem ocupar espaços diferentes?"
+    ],
+    "referencias": [
+      "manual",
+      "smh"
+    ]
+  },
+  {
+    "id": "negocios",
+    "nome": "Empresas, negócios e dinheiro",
+    "duracao": "10–20 min",
+    "estrutura": "Contradição numérica → decomposição → custo ignorado → cenário alternativo",
+    "direcao": "Recibos, linha do tempo, gráficos legíveis e valores reconciliados.",
+    "regra": "Classificar cada número como documentado, calculado ou hipotético. Evitar conselho financeiro individual e difamação.",
+    "pautas": [
+      "Como uma loja pode faturar R$ 7.990 e perder dinheiro?",
+      "Quem ganha quando você devolve uma compra?",
+      "Por que um produto barato pode exigir tanto capital em estoque?"
+    ],
+    "referencias": [
+      "elem1",
+      "inv2",
+      "jani"
+    ]
+  },
+  {
+    "id": "engenharia",
+    "nome": "Engenharia e invenções",
+    "duracao": "10–22 min",
+    "estrutura": "Problema concreto → restrição → proposta → teste ou simulação → limite",
+    "direcao": "Modelos 3D originais em escala, cortes técnicos, câmera contínua e medições.",
+    "regra": "Apresentar projetos conceituais como tais. Não forjar protótipos construídos ou validação de segurança.",
+    "pautas": [
+      "Como um armazém separa duas caixas quase idênticas?",
+      "Por que uma roda pequena trava em uma fresta?",
+      "Quantos pacotes cabem de verdade em uma van?"
+    ],
+    "referencias": [
+      "lj",
+      "smh",
+      "pf"
+    ]
+  },
+  {
+    "id": "economia",
+    "nome": "Economia explicada com animação",
+    "duracao": "8–15 min",
+    "estrutura": "Personagem original → mudança em uma regra → efeitos indiretos → exceção",
+    "direcao": "Cidade ilustrada própria, personagens recorrentes, preços e estoques acompanháveis.",
+    "regra": "Separar o modelo simplificado dos dados reais. Não copiar personagens, bordões ou desenhos de canais de referência.",
+    "pautas": [
+      "O que acontece se três lojas venderem a mesma última unidade?",
+      "Por que um desconto de 50% pode exigir o triplo de vendas?",
+      "Um bairro inteiro resolve estocar café. O que muda?"
+    ],
+    "referencias": [
+      "brbanana",
+      "primate"
+    ]
+  },
+  {
+    "id": "historia",
+    "nome": "História, conflitos e geopolítica",
+    "duracao": "12–22 min",
+    "estrutura": "Mapa datado → dilema → sequência de decisões → consequências civis",
+    "direcao": "Cartografia licenciada ou própria, indicadores de data, ícones e arquivos com créditos.",
+    "regra": "Usar fontes diversas. Identificar reconstituições, incertezas e fronteiras disputadas. Evitar cenas gráficas, exploração de tragédias e instruções táticas.",
+    "pautas": [
+      "Como a bitola de uma ferrovia mudou o comércio entre regiões?",
+      "Por que um porto distante conseguia abastecer uma cidade antes da estrada?",
+      "O dia em que uma rota marítima alterou o preço do café"
+    ],
+    "referencias": [
+      "os",
+      "fern"
+    ]
+  },
+  {
+    "id": "misterios",
+    "nome": "Mistérios da internet e tecnologia",
+    "duracao": "9–20 min",
+    "estrutura": "Anomalia observável → pistas com procedência → hipóteses → conclusão ou dúvida residual",
+    "direcao": "Linha do tempo, diagramas próprios, telas autorizadas com dados privados ocultos.",
+    "regra": "Não expor dados pessoais, inventar culpados ou ensinar invasão. Identificar material reconstituído.",
+    "pautas": [
+      "Por que o mesmo vídeo fica diferente em dois celulares?",
+      "Como uma imagem antiga ganha uma data nova?",
+      "Por que uma página sumiu e ainda aparece nos resultados?"
+    ],
+    "referencias": [
+      "fern",
+      "meg",
+      "md"
+    ]
+  },
+  {
+    "id": "microdrama",
+    "nome": "Microdramas originais com IA",
+    "duracao": "35–75 s",
+    "estrutura": "Escolha imediata → obstáculo → consequência → próxima pergunta",
+    "direcao": "Vertical 9:16, voz autorizada, elenco ficcional original, figurino e objetos contínuos.",
+    "regra": "Rotular ficção. Não imitar pessoas reais nem replicar cenas ou personagens protegidos. Dar um desfecho parcial em cada capítulo.",
+    "pautas": [
+      "A última encomenda tem o endereço de amanhã",
+      "O cliente da cafeteria paga com uma moeda do futuro",
+      "A portaria recebeu duas versões da mesma carta"
+    ],
+    "referencias": []
+  }
+]

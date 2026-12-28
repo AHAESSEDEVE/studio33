@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nome": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https:\\/\\/www\\.youtube\\.com\\/channel\\/UC[A-Za-z0-9_-]{22}$"
+    },
+    "idioma": {
+      "type": "string",
+      "minLength": 2
+    },
+    "uso": {
+      "type": "string",
+      "const": "referencia_editorial"
+    },
+    "download": {
+      "type": "boolean",
+      "const": false
+    },
+    "canal_destino": {
+      "type": "boolean",
+      "const": false
+    }
+  },
+  "required": [
+    "id",
+    "nome",
+    "url",
+    "idioma",
+    "uso",
+    "download",
+    "canal_destino"
+  ]
+}

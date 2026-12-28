@@ -1,0 +1,37 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+web/dist/
+*.tsbuildinfo
+
+# Local Python runtimes, caches & temporary files
+.venv/
+.local/
+.cache/
+vendor/
+__pycache__/
+*.pyc
+*.pyo
+*.tmp
+*.log
+.DS_Store
+
+# Private runtime data, SQLite databases & AES-256-GCM vault
+dados/
+saidas/
+.env
+.env.*
+!.env.example
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.vault.key
+vault.enc.json
+
+# Downloaded voice models & generated watermark videos (machine-specific paths)
+assets/voices/
+assets/bumpers/
+
+# Internal prompt/workspace artifacts
+PROMPT_ANTIGRAVITY.md
+.agents/

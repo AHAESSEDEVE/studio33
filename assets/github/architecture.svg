@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="1200" height="420" role="img" aria-label="Estudio 33 Local-First Pipeline Architecture">
+  <defs>
+    <linearGradient id="flow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff5b37"/>
+      <stop offset="50%" stop-color="#e8b85a"/>
+      <stop offset="100%" stop-color="#2ee59d"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M0 1 L10 5 L0 9 z" fill="#e8b85a"/>
+    </marker>
+  </defs>
+  <rect width="1200" height="420" rx="20" fill="#08090b"/>
+  <rect x="1" y="1" width="1198" height="418" rx="19" fill="none" stroke="#f5f0e6" stroke-opacity="0.12"/>
+  <text x="44" y="48" fill="#e8b85a" font-family="ui-monospace, monospace" font-size="13" font-weight="700" letter-spacing="2">ARCHITECTURE • LOOPBACK-ONLY CONTROL PLANE (127.0.0.1:4317)</text>
+  <rect x="44" y="64" width="1112" height="2" fill="url(#flow)" opacity="0.55"/>
+
+  <!-- Column 1: Inputs -->
+  <g transform="translate(44, 96)">
+    <rect width="230" height="260" rx="14" fill="#12151c" stroke="#f5f0e6" stroke-opacity="0.12"/>
+    <text x="18" y="30" fill="#ff8c42" font-family="ui-monospace, monospace" font-size="12" font-weight="800">01 · INPUTS</text>
+    <rect x="18" y="48" width="194" height="44" rx="9" fill="#0b0d12" stroke="#ff5b37" stroke-opacity="0.35"/>
+    <text x="30" y="75" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">Topic / Script (1-Click)</text>
+
+    <rect x="18" y="102" width="194" height="44" rx="9" fill="#0b0d12" stroke="#2ee59d" stroke-opacity="0.35"/>
+    <text x="30" y="129" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">YouTube URL (Authorized)</text>
+
+    <rect x="18" y="156" width="194" height="44" rx="9" fill="#0b0d12" stroke="#e8b85a" stroke-opacity="0.35"/>
+    <text x="30" y="183" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">5 Live Tech &amp; AI RSS Feeds</text>
+
+    <text x="18" y="232" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">8 profiles · 16 blocked refs</text>
+  </g>
+
+  <line x1="274" y1="226" x2="314" y2="226" stroke="#e8b85a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Column 2: Core Engines -->
+  <g transform="translate(322, 96)">
+    <rect width="268" height="260" rx="14" fill="#12151c" stroke="#f5f0e6" stroke-opacity="0.12"/>
+    <text x="18" y="30" fill="#e8b85a" font-family="ui-monospace, monospace" font-size="12" font-weight="800">02 · AI, VOICE &amp; VISION</text>
+
+    <rect x="18" y="48" width="232" height="58" rx="9" fill="#0b0d12" stroke="#e8b85a" stroke-opacity="0.35"/>
+    <text x="30" y="72" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">AI Brain Router (Opt-in)</text>
+    <text x="30" y="92" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">Open33 VL → Gemini → Local</text>
+
+    <rect x="18" y="116" width="232" height="58" rx="9" fill="#0b0d12" stroke="#ff5b37" stroke-opacity="0.35"/>
+    <text x="30" y="140" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">9 TTS Voice Engines</text>
+    <text x="30" y="160" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">Gemini/11L/Cartesia/Edge/Kokoro</text>
+
+    <rect x="18" y="184" width="232" height="58" rx="9" fill="#0b0d12" stroke="#2ee59d" stroke-opacity="0.35"/>
+    <text x="30" y="208" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">OpenClip Bridge (Python)</text>
+    <text x="30" y="228" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">MediaPipe 9:16 + fit_blur_16x9</text>
+  </g>
+
+  <line x1="590" y1="226" x2="630" y2="226" stroke="#e8b85a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Column 3: Render & QA -->
+  <g transform="translate(638, 96)">
+    <rect width="248" height="260" rx="14" fill="#12151c" stroke="#f5f0e6" stroke-opacity="0.12"/>
+    <text x="18" y="30" fill="#2ee59d" font-family="ui-monospace, monospace" font-size="12" font-weight="800">03 · RENDER &amp; QA</text>
+
+    <rect x="18" y="48" width="212" height="48" rx="9" fill="#0b0d12" stroke="#f5f0e6" stroke-opacity="0.16"/>
+    <text x="30" y="77" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">HyperFrames / Remotion</text>
+
+    <rect x="18" y="106" width="212" height="48" rx="9" fill="#0b0d12" stroke="#f5f0e6" stroke-opacity="0.16"/>
+    <text x="30" y="135" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">FFmpeg · libass · 2-Pass</text>
+
+    <rect x="18" y="164" width="212" height="48" rx="9" fill="#0b0d12" stroke="#2ee59d" stroke-opacity="0.4"/>
+    <text x="30" y="193" fill="#2ee59d" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">QA Gate (-14.5 LUFS)</text>
+
+    <text x="18" y="240" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">SQLite WAL · AES-256-GCM vault</text>
+  </g>
+
+  <line x1="886" y1="226" x2="926" y2="226" stroke="#e8b85a" stroke-width="2" marker-end="url(#arrow)"/>
+
+  <!-- Column 4: Outputs -->
+  <g transform="translate(934, 96)">
+    <rect width="222" height="260" rx="14" fill="#12151c" stroke="#f5f0e6" stroke-opacity="0.12"/>
+    <text x="18" y="30" fill="#f5f2eb" font-family="ui-monospace, monospace" font-size="12" font-weight="800">04 · PUBLISH</text>
+
+    <rect x="18" y="48" width="186" height="44" rx="9" fill="#0b0d12" stroke="#ff5b37" stroke-opacity="0.4"/>
+    <text x="30" y="75" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">YouTube (OAuth PKCE)</text>
+
+    <rect x="18" y="102" width="186" height="44" rx="9" fill="#0b0d12" stroke="#e8b85a" stroke-opacity="0.4"/>
+    <text x="30" y="129" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">TikTok Posting API v2</text>
+
+    <rect x="18" y="156" width="186" height="44" rx="9" fill="#0b0d12" stroke="#2ee59d" stroke-opacity="0.4"/>
+    <text x="30" y="183" fill="#f5f2eb" font-family="ui-sans-serif, sans-serif" font-size="13" font-weight="700">Instagram Reels Graph</text>
+
+    <text x="18" y="232" fill="#8c887e" font-family="ui-monospace, monospace" font-size="11">dry_run + consent by default</text>
+  </g>
+</svg>

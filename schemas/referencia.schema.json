@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "modo": {
+      "type": "string",
+      "enum": [
+        "referencia_terceiros",
+        "reedicao_autorizada",
+        "criacao_original"
+      ]
+    },
+    "origem": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url_publica": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "analise_visual_disponivel": {
+      "type": "boolean"
+    },
+    "limitacoes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "grau_confianca": {
+      "type": "string",
+      "enum": [
+        "alto",
+        "medio",
+        "baixo"
+      ]
+    },
+    "observacoes_estruturais": {
+      "type": "object",
+      "properties": {
+        "funcao_abertura": {
+          "type": "string"
+        },
+        "cadencia_estimada": {
+          "type": "string"
+        },
+        "tipo_transicao": {
+          "type": "string"
+        },
+        "proporcao_fala_exemplos": {
+          "type": "string"
+        },
+        "densidade_texto": {
+          "type": "string"
+        },
+        "tipo_desfecho": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "funcao_abertura",
+        "cadencia_estimada",
+        "tipo_transicao",
+        "proporcao_fala_exemplos",
+        "densidade_texto",
+        "tipo_desfecho"
+      ]
+    },
+    "quadros_extraidos": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tempo_s": {
+            "type": "number"
+          },
+          "arquivo": {
+            "type": "string"
+          },
+          "luminosidade_media": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "tempo_s",
+          "arquivo"
+        ]
+      }
+    },
+    "transcricao": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "inicio_s": {
+            "type": "number"
+          },
+          "fim_s": {
+            "type": "number"
+          },
+          "texto": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "inicio_s",
+          "fim_s",
+          "texto"
+        ]
+      }
+    },
+    "dados_nao_publicos_aviso": {
+      "default": "Retenção e RPM de terceiros não são dados públicos e não foram estimados.",
+      "type": "string"
+    },
+    "alertas_seguranca": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "criado_em": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "modo",
+    "origem",
+    "analise_visual_disponivel",
+    "limitacoes",
+    "grau_confianca",
+    "observacoes_estruturais",
+    "criado_em"
+  ]
+}

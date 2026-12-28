@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "default": "1.0.0",
+      "type": "string"
+    },
+    "projeto_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "revisao": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "simulado": {
+      "type": "boolean"
+    },
+    "dry_run": {
+      "type": "boolean"
+    },
+    "status_final": {
+      "type": "string"
+    },
+    "canal_destino_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "video_remoto_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "privacidade_aplicada": {
+      "type": "string",
+      "enum": [
+        "private",
+        "unlisted",
+        "public"
+      ]
+    },
+    "publish_at_utc": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hash_master_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hash_vertical_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hash_capa_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hash_legenda_sha256": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "gastos_externos_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "etapas_concluidas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "aviso": {
+      "type": "string"
+    },
+    "emitido_em": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "projeto_id",
+    "revisao",
+    "simulado",
+    "dry_run",
+    "status_final",
+    "canal_destino_id",
+    "video_remoto_id",
+    "privacidade_aplicada",
+    "publish_at_utc",
+    "hash_master_sha256",
+    "hash_vertical_sha256",
+    "hash_capa_sha256",
+    "hash_legenda_sha256",
+    "gastos_externos_centavos",
+    "etapas_concluidas",
+    "aviso",
+    "emitido_em"
+  ]
+}

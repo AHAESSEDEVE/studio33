@@ -1,0 +1,64 @@
+{
+  "id": "loja-001",
+  "perfil": "negocios",
+  "tipo": "simulacao",
+  "rotulo": "Exemplo fictício • valores em reais",
+  "publicavel": false,
+  "duracao_alvo_segundos": 80,
+  "moeda": "BRL",
+  "unidades": 100,
+  "preco_centavos": 7990,
+  "custos_centavos": {
+    "mercadoria": 350000,
+    "tarifas": 120000,
+    "frete": 90000,
+    "embalagem": 30000,
+    "fixos": 40000,
+    "anuncios": 180000
+  },
+  "checagem": {
+    "receita_centavos": 799000,
+    "antes_anuncios_centavos": 169000,
+    "resultado_centavos": -11000,
+    "limite_anuncios_pedido_centavos": 1690
+  },
+  "titulo": "Como uma loja pode faturar R$ 7.990 e perder dinheiro?",
+  "aviso": "Exemplo didático simplificado. Não representa uma plataforma específica. Tributos, devoluções e outros custos reais não foram modelados.",
+  "cenas": [
+    {
+      "janela": "0–7",
+      "locucao": "Cem pedidos. Quase oito mil reais em vendas. E, no fim, cento e dez reais de prejuízo. Como isso acontece?",
+      "visual": "Uma grade de cem pacotes se fecha em um recibo. O total vendido e o saldo negativo aparecem em áreas distintas."
+    },
+    {
+      "janela": "7–17",
+      "locucao": "Vamos imaginar uma loja. Cada pedido vale setenta e nove reais e noventa centavos. Cem pedidos dão sete mil novecentos e noventa reais de faturamento.",
+      "visual": "A câmera aproxima um pacote, destaca o preço e volta ao total. Mantenha o rótulo de simulação."
+    },
+    {
+      "janela": "17–31",
+      "locucao": "Só que o fornecedor recebe três mil e quinhentos reais. Na nossa simulação, as tarifas levam mais mil e duzentos. Já sobraram só três mil duzentos e noventa.",
+      "visual": "O recibo se abre em duas parcelas. Uma barra acompanha o saldo de R$ 3.290."
+    },
+    {
+      "janela": "31–45",
+      "locucao": "Agora retire novecentos de frete, trezentos de embalagem e quatrocentos de custos fixos. Sobraram mil seiscentos e noventa reais. Ainda falta uma conta.",
+      "visual": "O placar subtrai cada parcela, sem antecipar a seguinte."
+    },
+    {
+      "janela": "45–58",
+      "locucao": "Qual é o máximo que essa loja pode pagar em anúncios por pedido? Dividindo o saldo pelas cem vendas, o limite fica em dezesseis reais e noventa centavos.",
+      "visual": "Pause antes da divisão. Mostre o limite com uma marca sobre uma régua."
+    },
+    {
+      "janela": "58–71",
+      "locucao": "Mas ela pagou dezoito reais por venda. É só um real e dez acima do limite. Repita essa diferença cem vezes, e aparecem os cento e dez reais de prejuízo.",
+      "visual": "A régua passa do limite. A grade inicial colore a diferença de cada pedido e soma o saldo."
+    },
+    {
+      "janela": "71–80",
+      "locucao": "O cálculo é simplificado. Uma loja real também precisa considerar impostos e devoluções. Que custo você colocaria primeiro nessa conta?",
+      "visual": "Feche com as premissas explícitas e um quadro de conferência."
+    }
+  ]
+}

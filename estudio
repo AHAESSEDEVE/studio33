@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+set -euo pipefail
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export ESTUDIO_ROOT="$SCRIPT_DIR"
+export TMPDIR="${TMPDIR:-$SCRIPT_DIR/.cache/tmp}"
+export npm_config_cache="${npm_config_cache:-$SCRIPT_DIR/.cache/npm}"
+export PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1
+export PUPPETEER_SKIP_DOWNLOAD=true
+mkdir -p "$TMPDIR" "$SCRIPT_DIR/dados" "$SCRIPT_DIR/saidas" "$SCRIPT_DIR/.cache/hf-frames"
+
+# Prefer Node.js >= 22.19 (checks ESTUDIO_NODE_BIN, current PATH, and $HOME/.nvm)
+NODE_BIN=""
+for candidate in \
+  "${ESTUDIO_NODE_BIN:-}" \
+  "$(command -v node || true)" \
+  "$HOME"/.nvm/versions/node/v24.*/bin/node \
+  "$HOME"/.nvm/versions/node/v22.*/bin/node; do
+  if [ -n "$candidate" ] && [ -x "$candidate" ]; then
+    MAJOR="$("$candidate" -p "Number(process.versions.node.split('.')[0])" 2>/dev/null || echo 0)"
+    if [ "$MAJOR" -ge 22 ]; then
+      NODE_BIN="$candidate"
+      break
+    fi
+  fi
+done
+if [ -z "$NODE_BIN" ]; then
+  echo "Erro: Node.js >= 22.19 não encontrado. Instale Node 24 LTS ou defina ESTUDIO_NODE_BIN." >&2
+  exit 1
+fi
+export PATH="$(dirname "$NODE_BIN"):$PATH"
+
+# Reuse an existing local Playwright or system Chromium binary when available
+if [ -z "${HYPERFRAMES_BROWSER_PATH:-}" ]; then
+  for c in \
+    "${ESTUDIO_CHROME_PATH:-}" \
+    "$HOME"/.cache/ms-playwright/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell \
+    "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux64/chrome \
+    "$(command -v chromium || true)" \
+    "$(command -v chromium-browser || true)" \
+    "$(command -v google-chrome || true)"; do
+    if [ -n "$c" ] && [ -x "$c" ]; then
+      export HYPERFRAMES_BROWSER_PATH="$c"
+      break
+    fi
+  done
+fi
+
+exec "$NODE_BIN" --import "$SCRIPT_DIR/node_modules/tsx/dist/loader.mjs" "$SCRIPT_DIR/src/cli/index.ts" "$@"

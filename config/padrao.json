@@ -1,0 +1,33 @@
+{
+  "locale": "pt-BR",
+  "timezone": "America/Sao_Paulo",
+  "currency": "BRL",
+  "renderer": "hyperframes",
+  "alternate_renderer": "remotion",
+  "finalizer": "ffmpeg",
+  "first_profile": "negocios",
+  "main_profile": "consumo",
+  "enabled_profiles": [
+    "consumo",
+    "ciencia",
+    "negocios",
+    "engenharia",
+    "economia",
+    "historia",
+    "misterios",
+    "microdrama"
+  ],
+  "routes": {},
+  "mode": "dry_run",
+  "privacy": "private",
+  "auto_publish": false,
+  "network_media_import": false,
+  "allowed_download_hosts": [],
+  "allow_external_ai": false,
+  "paid_budget_brl": 0,
+  "daily_publish_limit_per_channel": 1,
+  "render_concurrency": 1,
+  "shots_preview_before_master": 3,
+  "parallel_uploads": 1,
+  "real_credentials_in_repo": false
+}

@@ -1,0 +1,15 @@
+services:
+  estudio33:
+    build: .
+    container_name: estudio33
+    ports:
+      # Strictly loopback on host machine by default for security
+      - "127.0.0.1:4317:4317"
+    volumes:
+      - ./dados:/app/dados
+      - ./saidas:/app/saidas
+    environment:
+      - NODE_ENV=production
+      - ESTUDIO_FORCE_FILE_VAULT=1
+      - ESTUDIO_BIND_HOST=0.0.0.0
+    restart: unless-stopped

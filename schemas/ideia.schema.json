@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "perfil": {
+      "type": "string",
+      "enum": [
+        "consumo",
+        "ciencia",
+        "negocios",
+        "engenharia",
+        "economia",
+        "historia",
+        "misterios",
+        "microdrama"
+      ]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "status_evidencia": {
+      "type": "string",
+      "enum": [
+        "verificada",
+        "hipotese_offline",
+        "requer_prova_fisica"
+      ]
+    },
+    "aberturas": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        },
+        {
+          "type": "string"
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "prova_central": {
+      "type": "string",
+      "minLength": 1
+    },
+    "risco": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ativos_necessarios": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "custo_estimado_centavos": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "tempo_producao_min": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "notas": {
+      "type": "object",
+      "properties": {
+        "forca_evidencia": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "curiosidade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "originalidade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "viabilidade_visual": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "viabilidade_custo": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "justificativa": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "forca_evidencia",
+        "curiosidade",
+        "originalidade",
+        "viabilidade_visual",
+        "viabilidade_custo",
+        "justificativa"
+      ]
+    },
+    "pontuacao_editorial": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "direitos_ok": {
+      "type": "boolean"
+    },
+    "seguranca_ok": {
+      "type": "boolean"
+    },
+    "veracidade_ok": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "perfil",
+    "titulo",
+    "status_evidencia",
+    "aberturas",
+    "prova_central",
+    "risco",
+    "ativos_necessarios",
+    "custo_estimado_centavos",
+    "tempo_producao_min",
+    "notas",
+    "pontuacao_editorial",
+    "direitos_ok",
+    "seguranca_ok",
+    "veracidade_ok"
+  ]
+}

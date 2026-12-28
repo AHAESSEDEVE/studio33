@@ -1,0 +1,14 @@
+node_modules
+dados
+saidas
+.cache
+.venv
+.local
+vendor
+web/dist
+.env
+.env.*
+*.log
+*.tmp
+.git
+PROMPT_ANTIGRAVITY.md

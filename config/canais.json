@@ -1,0 +1,146 @@
+[
+  {
+    "id": "fri",
+    "nome": "Felipe Ricardo",
+    "url": "https://www.youtube.com/channel/UCfs5Lk030SfLc4ulcSO5EKQ",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "md",
+    "nome": "Mestres da Informática",
+    "url": "https://www.youtube.com/channel/UCNblNh-u0nu5mtXT84Wgdiw",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "esc",
+    "nome": "EscolhaSegura",
+    "url": "https://www.youtube.com/channel/UCDUdvPnNWjQCif_GnrhUE6Q",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "manual",
+    "nome": "Manual do Mundo",
+    "url": "https://www.youtube.com/channel/UCKHhA5hN2UohhFDfNXB_cvQ",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "elem1",
+    "nome": "Elementar",
+    "url": "https://www.youtube.com/channel/UCTL0AARZAOSvs0xlQhvRuTQ",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "inv2",
+    "nome": "Investigando",
+    "url": "https://www.youtube.com/channel/UC6TeIi74yVx2in5URqO2DTQ",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "lj",
+    "nome": "LetraJota",
+    "url": "https://www.youtube.com/channel/UC0FF8rI64vIy1NKJg7OIJng",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "testt",
+    "nome": "top mix reviews",
+    "url": "https://www.youtube.com/channel/UCYl5VKhtkeAbm_PXy2bb4Sw",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "brbanana",
+    "nome": "Economia Explicada",
+    "url": "https://www.youtube.com/channel/UCp252at2CEwGXYWyKm9TrZQ",
+    "idioma": "pt-BR",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "fern",
+    "nome": "fern",
+    "url": "https://www.youtube.com/channel/UCODHrzPMGbNv67e84WDZhQQ",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "pf",
+    "nome": "Project Farm",
+    "url": "https://www.youtube.com/channel/UC2rzsm1Qi6N1X-wuOg_p0Ng",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "primate",
+    "nome": "Primate Economics",
+    "url": "https://www.youtube.com/channel/UC14Fb2zWTEZklONPXFbLrTQ",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "jani",
+    "nome": "James Jani",
+    "url": "https://www.youtube.com/channel/UCT0dmfFCLWuVKPWZ6wcdKyg",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "meg",
+    "nome": "MegaLag",
+    "url": "https://www.youtube.com/channel/UCwhB8cJTSLxyubnKSS-PLJg",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "smh",
+    "nome": "Stuff Made Here",
+    "url": "https://www.youtube.com/channel/UCj1VqrHhDte54oLgPG4xpuQ",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  },
+  {
+    "id": "os",
+    "nome": "OverSimplified",
+    "url": "https://www.youtube.com/channel/UCNIuvl7V8zACPpTmmNIqP2A",
+    "idioma": "en",
+    "uso": "referencia_editorial",
+    "download": false,
+    "canal_destino": false
+  }
+]

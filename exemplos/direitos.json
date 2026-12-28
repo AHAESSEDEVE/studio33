@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "projeto_id": "ref-propria",
+  "itens": [
+    {
+      "id": "REF-PROPRIA-001",
+      "origem": "criacao_propria",
+      "titular": "EstudioVideo (autoria propria local)",
+      "licenca": "autoral_propria",
+      "uso_permitido": {
+        "aquisicao": true,
+        "analise": true,
+        "transformacao": true,
+        "processamento_externo": false,
+        "uso_comercial": true,
+        "publicacao": true,
+        "imagem_pessoas": false,
+        "audio_pessoas": false
+      },
+      "comprovante": "Gerado localmente via FFmpeg lavfi pelo proprio repositorio EstudioVideo",
+      "exige_credito": false,
+      "texto_credito": "",
+      "prazo_validade": null,
+      "restricoes_territoriais": [],
+      "hash_sha256": "10049fa9230f7520e962f8d70d71cc82cdc7ea48ad8ecf236dd834f92e3bab9b",
+      "substituido_por": null,
+      "status": "aprovado"
+    }
+  ],
+  "pendencias": []
+}

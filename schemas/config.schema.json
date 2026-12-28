@@ -1,0 +1,189 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "locale": {
+      "default": "pt-BR",
+      "type": "string",
+      "enum": [
+        "pt-BR",
+        "en",
+        "es"
+      ]
+    },
+    "timezone": {
+      "default": "America/Sao_Paulo",
+      "type": "string",
+      "minLength": 1
+    },
+    "currency": {
+      "default": "BRL",
+      "type": "string",
+      "minLength": 3,
+      "maxLength": 3
+    },
+    "renderer": {
+      "default": "hyperframes",
+      "type": "string",
+      "enum": [
+        "hyperframes",
+        "remotion",
+        "ffmpeg"
+      ]
+    },
+    "alternate_renderer": {
+      "default": "remotion",
+      "type": "string",
+      "enum": [
+        "hyperframes",
+        "remotion",
+        "ffmpeg"
+      ]
+    },
+    "finalizer": {
+      "default": "ffmpeg",
+      "type": "string",
+      "const": "ffmpeg"
+    },
+    "first_profile": {
+      "default": "negocios",
+      "type": "string",
+      "enum": [
+        "consumo",
+        "ciencia",
+        "negocios",
+        "engenharia",
+        "economia",
+        "historia",
+        "misterios",
+        "microdrama"
+      ]
+    },
+    "main_profile": {
+      "default": "consumo",
+      "type": "string",
+      "enum": [
+        "consumo",
+        "ciencia",
+        "negocios",
+        "engenharia",
+        "economia",
+        "historia",
+        "misterios",
+        "microdrama"
+      ]
+    },
+    "enabled_profiles": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "consumo",
+          "ciencia",
+          "negocios",
+          "engenharia",
+          "economia",
+          "historia",
+          "misterios",
+          "microdrama"
+        ]
+      }
+    },
+    "routes": {
+      "default": {},
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "mode": {
+      "default": "dry_run",
+      "type": "string",
+      "enum": [
+        "dry_run",
+        "production"
+      ]
+    },
+    "privacy": {
+      "default": "private",
+      "type": "string",
+      "enum": [
+        "private",
+        "unlisted",
+        "public"
+      ]
+    },
+    "auto_publish": {
+      "default": false,
+      "type": "boolean"
+    },
+    "network_media_import": {
+      "default": false,
+      "type": "boolean"
+    },
+    "allowed_download_hosts": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allow_external_ai": {
+      "default": false,
+      "type": "boolean"
+    },
+    "paid_budget_brl": {
+      "default": 0,
+      "type": "number",
+      "minimum": 0
+    },
+    "daily_publish_limit_per_channel": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10
+    },
+    "render_concurrency": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "shots_preview_before_master": {
+      "default": 3,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10
+    },
+    "parallel_uploads": {
+      "default": 1,
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 2
+    },
+    "real_credentials_in_repo": {
+      "default": false,
+      "type": "boolean",
+      "const": false
+    },
+    "scheduler_enabled": {
+      "default": false,
+      "type": "boolean"
+    },
+    "scheduler_window_utc": {
+      "default": "21:00",
+      "type": "string"
+    },
+    "flow_mcp_enabled": {
+      "default": false,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "enabled_profiles"
+  ]
+}

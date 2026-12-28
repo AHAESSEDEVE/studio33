@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tipo": {
+      "type": "string",
+      "enum": [
+        "primaria",
+        "secundaria",
+        "dado_interno",
+        "simulacao",
+        "calculo",
+        "arquivo_local",
+        "rss",
+        "csv"
+      ]
+    },
+    "titulo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "url_ou_arquivo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_consulta": {
+      "type": "string",
+      "minLength": 1
+    },
+    "data_fato": {
+      "default": null,
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "trecho_evidencia": {
+      "type": "string",
+      "minLength": 1
+    },
+    "incertezas": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitacoes": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "depende_gravacao_fisica": {
+      "default": false,
+      "type": "boolean"
+    },
+    "hash_conteudo": {
+      "type": "string"
+    },
+    "sanitizado": {
+      "default": true,
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "id",
+    "tipo",
+    "titulo",
+    "url_ou_arquivo",
+    "data_consulta",
+    "trecho_evidencia"
+  ]
+}
