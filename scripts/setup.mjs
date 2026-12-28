@@ -100,7 +100,7 @@ console.log('=================================================');
 console.log(`  1. Start:   ${IS_WIN ? 'estudio.cmd painel   (or: npm start)' : 'npm start   (or: ./estudio painel)'}`);
 console.log('  2. Open:    http://127.0.0.1:4317');
 console.log('  3. Keys:    Open "Keys & Accounts" and add BOTH for best results:');
-console.log('              - Open33.tech API  -> https://api.open33.tech (AI brain, scripts, copy, VL QA)');
+console.log('              - Open33.tech      -> https://open33.tech (API: https://api.open33.tech — AI brain, scripts, copy, VL QA)');
 console.log('              - Gemini API       -> Google AI Studio        (Natural voices & backup AI)');
 console.log('  4. MCP:     node estudio.mjs mcp');
 console.log('=================================================\n');

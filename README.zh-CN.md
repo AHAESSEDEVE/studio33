@@ -45,7 +45,7 @@
 ## 快速上手（请同时配置 **Open33.tech + Gemini**）
 
 打开 **`http://127.0.0.1:4317`** → **密钥与账号**，建议同时填入两枚核心密钥：
-1. **[Open33.tech API](https://api.open33.tech)**：默认 AI 核心引擎（兼容 OpenAI 接口，可在面板中自由选择账号下的模型），负责脚本、爆款标题、热点筛选、智能体代码工坊与视觉 QA。
+1. **[Open33.tech](https://open33.tech)**：默认 AI 核心引擎（兼容 OpenAI 接口 `https://api.open33.tech`，可在面板中自由选择账号下的模型），负责脚本、爆款标题、热点筛选、智能体代码工坊与视觉 QA。
 2. **Gemini API**：解锁拟真配音（`Fenrir` / `Charon` / `Aoede`）与备用 AI。*缺少 Gemini 时配音质量会降级为基础离线模式。*
 
 ## 核心亮点

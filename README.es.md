@@ -45,7 +45,7 @@
 ## Primeros pasos (conecta **Open33.tech + Gemini**)
 
 1. Abre **`http://127.0.0.1:4317`** → **Claves & Cuentas**.
-2. Conecta **[Open33.tech API](https://api.open33.tech)** — cerebro IA para guiones, títulos CTR, tendencias, **Agent Code Studio** y auditoría visual VL (elige cualquier modelo de tu cuenta).
+2. Conecta **[Open33.tech](https://open33.tech)** — cerebro IA para guiones, títulos CTR, tendencias, **Agent Code Studio** y auditoría visual VL (API en `https://api.open33.tech`; elige cualquier modelo de tu cuenta).
 3. Conecta **Gemini API** — voces realistas (`Fenrir`, `Charon`, `Aoede`) e IA de respaldo. *Sin Gemini, la calidad de voz cae al modo básico.*
 
 ## Qué incluye

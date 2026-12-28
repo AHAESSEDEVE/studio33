@@ -53,7 +53,7 @@ export function getOpen33Status(
 export function saveOpen33KeyToVault(rawKey: string): { ok: boolean; backend: string } {
   const key = rawKey.trim();
   if (key.length < 12 || key.length > 300) {
-    throw new Error('Chave Open33 inválida (copie a API key completa em api.open33.tech).');
+    throw new Error('Chave Open33 inválida (copie a API key completa em open33.tech).');
   }
   const vault = createSecretVault();
   vault.set(VAULT_OPEN33_KEY, key);

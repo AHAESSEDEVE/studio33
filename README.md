@@ -26,7 +26,7 @@
   <img alt="MCP Ready" src="https://img.shields.io/badge/MCP-12%20tools%20(stdio)-e8b85a?style=flat-square" />
   <img alt="10 Languages" src="https://img.shields.io/badge/i18n-10%20languages-cfc9bc?style=flat-square" />
   <img alt="Tests 33 passing" src="https://img.shields.io/badge/tests-33%20unit%2Fint%20%2B%20E2E-2ee59d?style=flat-square" />
-  <a href="https://api.open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
+  <a href="https://open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
   <img alt="License MIT (repo code)" src="https://img.shields.io/badge/license-MIT%20(see%20Remotion%20notice)-cfc9bc?style=flat-square" />
 </p>
 
@@ -130,7 +130,7 @@
 - **OpusClip-style 9:16 Auto-Clipper (`OpenClip`)** — automatic **`fit_blur_16x9`** fallback for screen recordings/infographics (zero faces), **MediaPipe dynamic face-tracking (`sendcmd`)**, rolling VTT deduplication, and 9 animated `Lato` caption styles.
 - **9 TTS voice engines under one roof** — commercial studio APIs (`Gemini TTS`, `ElevenLabs v3`, `Cartesia Sonic 3.6`, `OpenAI gpt-4o-mini-tts`, `Fish Audio S1`), free neural online (`Edge Neural` incl. `pt-BR-ThalitaMultilingualNeural`), and 100% offline CPU (`Kokoro-82M`, `Piper`, `eSpeak NG`).
 - **Live Tech & AI viral trend radar** — real-time RSS from **Google News AI (24h)**, **Google News Tech BR**, **Tecnoblog**, **Canaltech**, and **Google Trends BR** with Unicode word-boundary filtering, semantic deduplication, and automatic 15-minute refresh.
-- **Powered by [open33.tech](https://api.open33.tech) + Gemini** — designed for peak script, copy, visual QA, and natural voice quality using **Open33.tech API** (OpenAI-compatible `/v1/chat/completions`, Pix in BRL without IOF for Brazilian creators) paired with **Gemini API** (`Fenrir` / `Charon` / `Aoede` studio voices + backup AI).
+- **Powered by [open33.tech](https://open33.tech) + Gemini** — designed for peak script, copy, visual QA, and natural voice quality using **Open33.tech API** (OpenAI-compatible `https://api.open33.tech/v1/chat/completions`, Pix in BRL without IOF for Brazilian creators) paired with **Gemini API** (`Fenrir` / `Charon` / `Aoede` studio voices + backup AI).
 - **Global cross-platform & 10-language UI** — runs on **Windows, macOS, Linux, and Docker** with **10 interface languages** (`PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어`, `हिन्दी`).
 
 ---
@@ -224,7 +224,7 @@ Open **`http://127.0.0.1:4317`** (strictly loopback — never exposed to `0.0.0.
 
 ### 3. Essential 2-Key Setup (Recommended for Best Quality)
 Click **`Keys & Accounts`** in the left sidebar and add **BOTH** keys to unlock full quality (stored locally in your `AES-256-GCM` vault):
-1. **[Open33.tech API](https://api.open33.tech)** (`OPEN33_API_KEY`) — **Default AI Brain** (OpenAI-compatible; pick any model in your account via **List models**). Powers smart scripts, CTR copywriting, Tech & AI trend curation, **Agent Code Studio**, and **visual VL QA** of thumbnails & frames. *(Supports BRL via Pix with zero IOF!)*
+1. **[Open33.tech](https://open33.tech)** (`OPEN33_API_KEY`) — **Default AI Brain** (OpenAI-compatible API at `https://api.open33.tech`; pick any model in your account via **List models**). Powers smart scripts, CTR copywriting, Tech & AI trend curation, **Agent Code Studio**, and **visual VL QA** of thumbnails & frames. *(Supports BRL via Pix with zero IOF!)*
 2. **Gemini API** (`GEMINI_API_KEY`) — **Studio Voices + Backup AI**. Unlocks realistic **`Fenrir`, `Charon`, and `Aoede`** voices and serves as backup script/copy AI. **Without Gemini, narration & AI fallback drop to basic offline quality.**
 
 *Optional add-ons:* `Higgsfield Cloud` (`HF_API_KEY_ID` + `HF_API_KEY_SECRET`), local `ComfyUI` (`Wan 2.2` / `LTX-2` / `LivePortrait`), extra TTS engines (`ElevenLabs`, `Cartesia`, `OpenAI TTS`, `Fish Audio`), and publishing accounts (`YouTube OAuth 2.0`, `TikTok`, `Instagram Reels`).

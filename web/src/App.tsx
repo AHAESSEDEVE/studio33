@@ -388,7 +388,7 @@ export const App: React.FC = () => {
                       </div>
                     </div>
                     <div className="row" style={{ flexWrap: 'wrap' }}>
-                      <a className="btn sm" href="https://api.open33.tech" target="_blank" rel="noopener noreferrer">open33.tech ↗</a>
+                      <a className="btn sm" href="https://open33.tech" target="_blank" rel="noopener noreferrer">open33.tech ↗</a>
                       <button className="btn emerald sm" onClick={() => openConfig('apis')}><IconKey size={13} /> {t.pasteKeyBtn}</button>
                       <button className="btn sm" onClick={() => openConfig('vozes')}><IconMic size={13} /> {t.chooseVoiceBtn}</button>
                     </div>

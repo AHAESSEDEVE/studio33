@@ -253,7 +253,7 @@ export const ConfigView: React.FC<Props> = (p) => {
               </div>
               <div className="field">
                 <label>Cole sua chave da Open33 (OPEN33_API_KEY)</label>
-                <input type="password" value={o33Key} onChange={(e) => setO33Key(e.target.value)} placeholder="Cole aqui a chave de api.open33.tech" />
+                <input type="password" value={o33Key} onChange={(e) => setO33Key(e.target.value)} placeholder="Cole aqui a chave obtida em open33.tech" />
               </div>
               <div className="row">
                 <button

@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/AHAESSEDEVE/studio33/actions/workflows/ci.yml/badge.svg" /></a>
-  <a href="https://api.open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
+  <a href="https://open33.tech"><img alt="Powered by open33.tech" src="https://img.shields.io/badge/AI%20Brain-open33.tech-ff5b37?style=flat-square" /></a>
   <img alt="10 idiomas" src="https://img.shields.io/badge/i18n-10%20idiomas-cfc9bc?style=flat-square" />
 </p>
 
@@ -83,7 +83,7 @@ Um painel **100% local** (`http://127.0.0.1:4317`) feito em **TypeScript (Node 2
 ## Primeiros passos (2 chaves essenciais para máxima qualidade)
 
 Abra **`http://127.0.0.1:4317`** → clique em **`Chaves & Contas`** e conecte **as duas chaves**:
-1. **[Open33.tech API](https://api.open33.tech)** (`OPEN33_API_KEY`) — **cérebro IA padrão** (compatível com OpenAI; escolha qualquer modelo disponível na sua conta via **Listar modelos**): roteiros, copy CTR, curadoria viral, **Agent Code Studio** e **auditoria visual VL** *(pague em R\$ no Pix sem IOF!)*.
+1. **[Open33.tech](https://open33.tech)** (`OPEN33_API_KEY`) — **cérebro IA padrão** (API compatível com OpenAI em `https://api.open33.tech`; escolha qualquer modelo disponível na sua conta via **Listar modelos**): roteiros, copy CTR, curadoria viral, **Agent Code Studio** e **auditoria visual VL** *(pague em R\$ no Pix sem IOF!)*.
 2. **Gemini API** (`GEMINI_API_KEY`) — **vozes realistas (`Fenrir`, `Charon`, `Aoede`) + IA reserva**. Sem a Gemini, a plataforma perde suas melhores vozes naturais e cai para o desempenho básico.
 
 > Se o projeto ajudou você, deixe uma **⭐ Star** no GitHub para apoiar o Estúdio 33 e a comunidade open-source!
