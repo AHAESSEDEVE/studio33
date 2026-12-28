@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { IconCheck, IconKey, IconRefresh, IconShield, IconSparkles } from './Icons';
 import type { Messages, UiLocale } from '../i18n';
 import type { BootstrapData } from '../types';
@@ -18,7 +18,7 @@ const LABELS: Partial<Record<UiLocale, Record<string, string>>> = {
     subCinema: 'Cinema 33 (DOP & Motores)', subStudio: 'Agent Code Studio', subMcp: 'MCP & API v1',
     enginesTitle: 'Motores Híbridos — Dual-Engine Router',
     enginesSub: 'Alterne entre Cinema 2.5D grátis no CPU, ComfyUI local (Wan 2.2 / LTX-2 / LivePortrait) ou Higgsfield Cloud BYOK.',
-    presetsTitle: 'Biblioteca DOP — 30 Movimentos de Câmera',
+    presetsTitle: 'Biblioteca DOP — 40 Movimentos de Câmera',
     all: 'Todos',
     estimateBtn: 'Estimar custo do plano',
     hfTitle: 'Higgsfield Cloud API (BYOK)',
@@ -52,7 +52,7 @@ const LABELS: Partial<Record<UiLocale, Record<string, string>>> = {
     subCinema: 'Cinema 33 (DOP & Motores)', subStudio: 'Agent Code Studio', subMcp: 'MCP & API v1',
     enginesTitle: 'Motores Híbridos — Dual-Engine Router',
     enginesSub: 'Alterne entre Cinema 2.5D grátis no CPU, ComfyUI local (Wan 2.2 / LTX-2 / LivePortrait) ou Higgsfield Cloud BYOK.',
-    presetsTitle: 'Biblioteca DOP — 30 Movimentos de Câmara',
+    presetsTitle: 'Biblioteca DOP — 40 Movimentos de Câmara',
     all: 'Todos',
     estimateBtn: 'Estimar custo do plano',
     hfTitle: 'Higgsfield Cloud API (BYOK)',
@@ -86,7 +86,7 @@ const LABELS: Partial<Record<UiLocale, Record<string, string>>> = {
     subCinema: 'Cinema 33 (DOP & Engines)', subStudio: 'Agent Code Studio', subMcp: 'MCP & API v1',
     enginesTitle: 'Hybrid Engines — Dual-Engine Router',
     enginesSub: 'Switch between free CPU 2.5D Cinema, self-hosted ComfyUI (Wan 2.2 / LTX-2 / LivePortrait), or Higgsfield Cloud BYOK.',
-    presetsTitle: 'DOP Library — 30 Camera Presets',
+    presetsTitle: 'DOP Library — 40 Camera Presets',
     all: 'All',
     estimateBtn: 'Estimate shot cost',
     hfTitle: 'Higgsfield Cloud API (BYOK)',
@@ -120,7 +120,7 @@ const LABELS: Partial<Record<UiLocale, Record<string, string>>> = {
     subCinema: 'Cine 33 (DOP & Motores)', subStudio: 'Agent Code Studio', subMcp: 'MCP & API v1',
     enginesTitle: 'Motores Híbridos — Dual-Engine Router',
     enginesSub: 'Cambia entre Cine 2.5D gratis en CPU, ComfyUI local (Wan 2.2 / LTX-2 / LivePortrait) o Higgsfield Cloud BYOK.',
-    presetsTitle: 'Biblioteca DOP — 30 Movimientos de Cámara',
+    presetsTitle: 'Biblioteca DOP — 40 Movimientos de Cámara',
     all: 'Todos',
     estimateBtn: 'Estimar coste del plano',
     hfTitle: 'Higgsfield Cloud API (BYOK)',
@@ -154,7 +154,7 @@ const LABELS: Partial<Record<UiLocale, Record<string, string>>> = {
     subCinema: '电影工坊 33 (运镜与引擎)', subStudio: '智能体代码工坊', subMcp: 'MCP 与 API v1',
     enginesTitle: '混合视频引擎 — 双引擎路由器',
     enginesSub: '自由切换免费 CPU 2.5D 电影运镜、本地 ComfyUI (Wan 2.2 / LTX-2 / LivePortrait) 或 Higgsfield Cloud BYOK。',
-    presetsTitle: 'DOP 电影运镜库 — 30 种预设',
+    presetsTitle: 'DOP 电影运镜库 — 40 种预设',
     all: '全部',
     estimateBtn: '估算镜头成本',
     hfTitle: 'Higgsfield Cloud API (BYOK)',
@@ -227,12 +227,50 @@ export const CinemaAgentsView: React.FC<Props> = ({ data, loading, postJson, set
   const [auditRes, setAuditRes] = useState<any>(null);
   const [previewTick, setPreviewTick] = useState(Date.now());
 
+  // Multi-shot Storyboard Planner state
+  const [sbTitle, setSbTitle] = useState('How Local AI Cuts Video Costs');
+  const [sbBeats, setSbBeats] = useState('Shock hook\nStudio setup\nCPU render pipeline\nBenchmark proof\nCost twist\nFinal payoff');
+  const [sbOrient, setSbOrient] = useState<'horizontal' | 'vertical'>('horizontal');
+  const [sbPlan, setSbPlan] = useState<any>(null);
+
   // MCP & API Keys state
   const [newKeyLabel, setNewKeyLabel] = useState('Claude Code / Cursor');
   const [scopeRead, setScopeRead] = useState(true);
   const [scopeScenes, setScopeScenes] = useState(true);
   const [scopeCinema, setScopeCinema] = useState(true);
   const [mintedSecret, setMintedSecret] = useState<string | null>(null);
+
+  // Outbound Webhooks state (UI CSRF protected)
+  const [webhooks, setWebhooks] = useState<Array<{ id: string; label: string; url: string; events: string[]; secret_hint: string; enabled: boolean }>>([]);
+  const [whLabel, setWhLabel] = useState('Local n8n / Automation');
+  const [whUrl, setWhUrl] = useState('https://');
+  const [whSecretOnce, setWhSecretOnce] = useState<string | null>(null);
+
+  const loadWebhooks = async () => {
+    try {
+      const resp = await fetch('/api/v1/webhooks', { headers: { 'X-Estudio-Token': data.csrfToken } });
+      if (resp.ok) {
+        const j = await resp.json();
+        if (Array.isArray(j.webhooks)) setWebhooks(j.webhooks);
+      }
+    } catch { /* ignore */ }
+  };
+
+  useEffect(() => {
+    if (sub === 'mcp') void loadWebhooks();
+  }, [sub]);
+
+  const downloadBlob = (content: string, filename: string, mime: string) => {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
 
   const presets = data.cameraPresets || [];
   const filteredPresets = catFilter === 'all' ? presets : presets.filter((p) => p.category === catFilter);
@@ -290,6 +328,58 @@ export const CinemaAgentsView: React.FC<Props> = ({ data, loading, postJson, set
                 <span className="pill green">US$ {estimateRes.estimatedUsd} · R$ {estimateRes.estimatedBrl} — {estimateRes.note}</span>
               )}
             </div>
+          </div>
+
+          <div className="panel" style={{ marginBottom: 16 }}>
+            <div className="row-between" style={{ marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <h2>Multi-Shot Storyboard Planner (FCPXML &amp; EDL)</h2>
+                <p>Auto-assign diverse DOP presets across all {presets.length} movements, estimate shot cost, and export directly to DaVinci Resolve / Final Cut / Premiere.</p>
+              </div>
+              {sbPlan && (
+                <div className="row" style={{ gap: 6 }}>
+                  <button className="btn sm" onClick={() => downloadBlob(sbPlan.fcpxml, `${sbPlan.id}.fcpxml`, 'application/xml')}>Export .fcpxml</button>
+                  <button className="btn sm" onClick={() => downloadBlob(sbPlan.edl, `${sbPlan.id}.edl`, 'text/plain')}>Export .edl</button>
+                </div>
+              )}
+            </div>
+            <div className="form-grid" style={{ marginBottom: 8 }}>
+              <input value={sbTitle} onChange={(e) => setSbTitle(e.target.value)} placeholder="Storyboard title" />
+              <select value={sbOrient} onChange={(e) => setSbOrient(e.target.value as 'horizontal' | 'vertical')}>
+                <option value="horizontal">16:9 (YouTube)</option>
+                <option value="vertical">9:16 (Shorts / Reels)</option>
+              </select>
+              <button className="btn emerald sm" disabled={loading || !sbTitle.trim()} onClick={async () => {
+                const beats = sbBeats.split('\n').map((s) => s.trim()).filter(Boolean);
+                const r = await postJson('/api/v1/cinema/storyboard', { title: sbTitle, beats, engine: estEngine, orientation: sbOrient });
+                if (r?.ok && r.plan) { setSbPlan(r.plan); setToast({ msg: `Storyboard: ${r.plan.shots.length} shots • ${r.plan.totalDurationSec}s` }); }
+              }}>Plan Storyboard</button>
+            </div>
+            <textarea rows={3} style={{ width: '100%', marginBottom: 10, fontSize: 12 }} value={sbBeats} onChange={(e) => setSbBeats(e.target.value)} placeholder="One visual beat per line..." />
+            {sbPlan && (
+              <div>
+                <div className="row" style={{ gap: 8, marginBottom: 8, flexWrap: 'wrap' }}>
+                  <span className="pill green">{sbPlan.shots.length} shots</span>
+                  <span className="pill">{sbPlan.totalDurationSec}s</span>
+                  <span className="pill amber">Est. US$ {sbPlan.totalEstimatedUsd} · R$ {sbPlan.totalEstimatedBrl}</span>
+                </div>
+                <table>
+                  <thead><tr><th>#</th><th>Role</th><th>DOP Preset</th><th>Lens</th><th>Dur</th><th>Est.</th></tr></thead>
+                  <tbody>
+                    {sbPlan.shots.map((sh: any) => (
+                      <tr key={sh.id}>
+                        <td>{sh.index}</td>
+                        <td><span className="pill">{sh.role}</span></td>
+                        <td><strong>{sh.cameraPresetName}</strong></td>
+                        <td>{sh.lensMm}mm {sh.aperture}</td>
+                        <td>{sh.durationSec}s</td>
+                        <td>US$ {sh.estimatedUsd}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
 
           <div className="panel" style={{ marginBottom: 16 }}>
@@ -528,6 +618,77 @@ export const CinemaAgentsView: React.FC<Props> = ({ data, loading, postJson, set
                       {!k.revoked_at && (
                         <button className="btn danger sm" onClick={() => postJson('/api/v1/keys/revoke', { id: k.id })}>{L.revokeBtn}</button>
                       )}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="panel" style={{ marginTop: 16 }}>
+            <div className="row-between" style={{ marginBottom: 10, flexWrap: 'wrap', gap: 8 }}>
+              <div>
+                <h2>Outbound Webhooks (HMAC-SHA256 · SSRF-Guarded)</h2>
+                <p>Send signed local events to n8n, Zapier, Discord, Slack, or custom automation endpoints (HTTPS or 127.0.0.1 only).</p>
+              </div>
+              <button className="btn sm" onClick={() => void loadWebhooks()}><IconRefresh size={13} /> Refresh</button>
+            </div>
+            <div className="form-grid" style={{ marginBottom: 10 }}>
+              <input value={whLabel} onChange={(e) => setWhLabel(e.target.value)} placeholder="Webhook label" />
+              <input value={whUrl} onChange={(e) => setWhUrl(e.target.value)} placeholder="https://hooks.example.com/studio33" />
+              <button className="btn emerald sm" disabled={loading || !whUrl.trim()} onClick={async () => {
+                try {
+                  const resp = await fetch('/api/v1/webhooks', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Estudio-Token': data.csrfToken },
+                    body: JSON.stringify({ label: whLabel, url: whUrl, events: ['episode.ready', 'openclip.completed', 'scene.rendered'] }),
+                  });
+                  const r = await resp.json();
+                  if (!resp.ok) { setToast({ msg: r.error || 'Webhook error', err: true }); return; }
+                  setWhSecretOnce(r.signingSecret);
+                  await loadWebhooks();
+                  setToast({ msg: 'Webhook created ✓' });
+                } catch (err) { setToast({ msg: (err as Error).message, err: true }); }
+              }}><IconCheck size={13} /> Add webhook</button>
+            </div>
+            {whSecretOnce && (
+              <div className="banner live" style={{ marginBottom: 12 }}>
+                <div>
+                  <div style={{ fontSize: 12, marginBottom: 4 }}>Signing secret (shown once — verify <code>X-Estudio33-Signature</code>):</div>
+                  <code style={{ wordBreak: 'break-all' }}>{whSecretOnce}</code>
+                </div>
+                <button className="btn sm" onClick={() => void copyText(whSecretOnce)}>{L.copyBtn}</button>
+              </div>
+            )}
+            <table>
+              <thead><tr><th>Label</th><th>URL</th><th>Events</th><th>Secret</th><th></th></tr></thead>
+              <tbody>
+                {webhooks.length === 0 ? (
+                  <tr><td colSpan={5} className="muted" style={{ textAlign: 'center', padding: 14 }}>No webhooks configured yet.</td></tr>
+                ) : webhooks.map((w) => (
+                  <tr key={w.id}>
+                    <td><strong>{w.label}</strong></td>
+                    <td><code style={{ fontSize: 11 }}>{w.url}</code></td>
+                    <td style={{ fontSize: 11 }}>{w.events.join(', ')}</td>
+                    <td><code>{w.secret_hint}</code></td>
+                    <td className="row" style={{ gap: 6 }}>
+                      <button className="btn sm" onClick={async () => {
+                        const resp = await fetch('/api/v1/webhooks/test', {
+                          method: 'POST',
+                          headers: { 'Content-Type': 'application/json', 'X-Estudio-Token': data.csrfToken },
+                          body: JSON.stringify({ id: w.id }),
+                        });
+                        const r = await resp.json();
+                        setToast({ msg: r.ok ? `Ping OK (HTTP ${r.status})` : `Ping failed: ${r.error || r.status}`, err: !r.ok });
+                      }}>Ping</button>
+                      <button className="btn danger sm" onClick={async () => {
+                        const resp = await fetch('/api/v1/webhooks', {
+                          method: 'DELETE',
+                          headers: { 'Content-Type': 'application/json', 'X-Estudio-Token': data.csrfToken },
+                          body: JSON.stringify({ id: w.id }),
+                        });
+                        if (resp.ok) { await loadWebhooks(); setToast({ msg: 'Webhook deleted' }); }
+                      }}>{L.deleteBtn}</button>
                     </td>
                   </tr>
                 ))}

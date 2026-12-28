@@ -99,6 +99,24 @@ export const EpisodesView: React.FC<Props> = (p) => {
                   </div>
                 )}
                 <a className="btn sm" href={`/media/${active.id}/${aspect === '9:16' && active.hasVertical ? 'vertical.mp4' : 'master.mp4'}`} download><IconDownload size={13} /> MP4</a>
+                <button className="btn sm" onClick={async () => {
+                  const r = await p.postJson('/api/v1/episodes/export', { episodeId: active.id, format: 'fcpxml' });
+                  if (r?.ok && r.content) {
+                    const url = URL.createObjectURL(new Blob([r.content], { type: 'application/xml' }));
+                    const a = document.createElement('a'); a.href = url; a.download = `${active.id}.fcpxml`; a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    p.setToast({ msg: `FCPXML (${r.clipCount} clips) ✓` });
+                  }
+                }}>FCPXML</button>
+                <button className="btn sm" onClick={async () => {
+                  const r = await p.postJson('/api/v1/episodes/export', { episodeId: active.id, format: 'edl' });
+                  if (r?.ok && r.content) {
+                    const url = URL.createObjectURL(new Blob([r.content], { type: 'text/plain' }));
+                    const a = document.createElement('a'); a.href = url; a.download = `${active.id}.edl`; a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                    p.setToast({ msg: `EDL (${r.clipCount} clips) ✓` });
+                  }
+                }}>EDL</button>
               </div>
             </div>
 

@@ -1,6 +1,6 @@
 {
   "name": "estudio-video",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Local-first AI video studio and OpusClip-style 9:16 auto-clipper for YouTube, Shorts, TikTok, and Instagram Reels (TypeScript, React, FFmpeg, HyperFrames/Remotion, MediaPipe, 9 TTS engines).",
   "license": "MIT",
   "keywords": [

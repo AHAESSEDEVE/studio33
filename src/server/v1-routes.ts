@@ -82,7 +82,7 @@ export function buildOpenApiSpec(port: number) {
     openapi: '3.1.0',
     info: {
       title: 'Estúdio 33 Local API',
-      version: '1.3.0',
+      version: '1.4.0',
       description: 'Local-first programmable video studio, Cinema 33 dual-engine router (CPU 2.5D / ComfyUI / Higgsfield BYOK), and sandboxed Agent Code Studio API.',
     },
     servers: [{ url: `http://127.0.0.1:${port}` }],
@@ -180,7 +180,7 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const disk = getDiskStatus();
     sendJson(res, 200, {
       ok: true,
-      version: '1.3.0',
+      version: '1.4.0',
       storage: { available: disk.available, freeGb: disk.freeGb, totalGb: disk.totalGb, lowSpace: disk.lowSpace },
       counts: { episodes: listEpisodesSummary().length, scenes: listAgentScenes().length, presets: CAMERA_PRESETS.length },
     });

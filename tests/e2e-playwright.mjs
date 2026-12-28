@@ -143,21 +143,33 @@ try {
   await page.waitForSelector('text=API 키 & 계정');
   await langSel.selectOption('hi');
   await page.waitForSelector('text=API की व अकाउंट');
+  await langSel.selectOption('it');
+  await page.waitForSelector('text=Chiavi & Account');
+  await langSel.selectOption('ar');
+  await page.waitForSelector('text=المفاتيح والحسابات');
+  assert.equal(await page.evaluate(() => document.documentElement.dir), 'rtl');
   await langSel.selectOption('pt-BR');
   await page.waitForSelector('text=Chaves & Contas');
+  assert.equal(await page.evaluate(() => document.documentElement.dir), 'ltr');
 
-  // 6b. Cinema & Agentes (DOP 30 presets, Agent Code Studio sandbox, MCP & API v1)
+  // 6b. Cinema & Agentes (DOP 40 presets, Storyboard Planner, Agent Code Studio sandbox, MCP & API v1, Webhooks)
   await page.getByRole('button', { name: /Cinema & Agentes/ }).click();
-  await page.waitForSelector('text=30 DOP');
+  await page.waitForSelector('text=40 DOP');
   assert.match((await page.textContent('body')) || '', /Higgsfield Cloud API/);
+  assert.match((await page.textContent('body')) || '', /Multi-Shot Storyboard Planner/);
+  await page.getByRole('button', { name: /Plan Storyboard/ }).click();
+  await page.waitForSelector('text=Export .fcpxml');
   await page.getByRole('button', { name: /Agent Code Studio/ }).click();
   await page.getByRole('button', { name: /Programar nova cena/ }).click();
   await page.waitForSelector('text=PASS •');
   await page.getByRole('button', { name: /MCP & API v1/ }).click();
   assert.match((await page.textContent('body')) || '', /mcpServers/);
+  assert.match((await page.textContent('body')) || '', /Outbound Webhooks/);
   const apiHealth = await page.evaluate(async () => (await fetch('/api/v1/health')).json());
   assert.equal(apiHealth.ok, true);
-  assert.equal(apiHealth.counts.presets, 30);
+  assert.equal(apiHealth.counts.presets, 40);
+  const whUnauth = await page.evaluate(async () => (await fetch('/api/v1/webhooks')).status);
+  assert.equal(whUnauth, 403);
   const openApi = await page.evaluate(async () => (await fetch('/api/v1/openapi.json')).json());
   assert.equal(openApi.openapi, '3.1.0');
   const unauthV1 = await page.evaluate(async () => (await fetch('/api/v1/cinema/status')).status);
