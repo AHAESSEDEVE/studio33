@@ -1602,10 +1602,12 @@ describe('Agent Code Studio, Scoped API v1 Keys e MCP stdio JSON-RPC', () => {
     const init = await handleMcpRpc({ jsonrpc: '2.0', id: 1, method: 'initialize' }) as { result: { protocolVersion: string } };
     assert.equal(init.result.protocolVersion, '2024-11-05');
     const toolsResp = await handleMcpRpc({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) as { result: { tools: Array<{ name: string }> } };
-    assert.equal(toolsResp.result.tools.length, 15);
+    assert.equal(toolsResp.result.tools.length, 17);
     assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_list_caption_styles'));
     assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_render_agent_scene'));
     assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_export_timeline'));
+    assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_plan_storyboard'));
+    assert.ok(toolsResp.result.tools.some((t) => t.name === 'studio_list_webhooks'));
     const callStyles = await handleMcpRpc({
       jsonrpc: '2.0', id: 21, method: 'tools/call',
       params: { name: 'studio_list_caption_styles', arguments: {} },
@@ -1695,6 +1697,80 @@ describe('Global Scale: 12 idiomas (incl. RTL), NLE FCPXML/EDL, Higgsfield Downl
       const hist = await pollComfyHistory(sub.promptId, comfyCfg);
       assert.equal(hist.status, 'completed');
       assert.equal(hist.outputs[0]!.filename, 'shot.mp4');
+    } finally {
+      srv.close();
+    }
+  });
+});
+
+describe('v1.3: Webhooks Assinados (HMAC-SHA256 + SSRF) e Storyboard Multi-Shot', () => {
+  it('bloqueia SSRF, mascara segredo, entrega evento HMAC loopback e planeja storyboard diverso', async () => {
+    const http = await import('node:http');
+    const {
+      assertSafeWebhookUrl,
+      createWebhook,
+      deleteWebhook,
+      dispatchStudioWebhook,
+      listWebhooks,
+      verifyWebhookSignature,
+    } = await import('../src/core/webhooks.ts');
+    const { planCinemaStoryboard } = await import('../src/cinema/storyboard-batch.ts');
+
+    // SSRF protections
+    assert.throws(() => assertSafeWebhookUrl('http://169.254.169.254/latest/meta-data'), /SSRF/);
+    assert.throws(() => assertSafeWebhookUrl('http://10.0.0.5/hook'), /SSRF/);
+    assert.throws(() => assertSafeWebhookUrl('http://192.168.1.10/hook'), /SSRF/);
+    assert.throws(() => assertSafeWebhookUrl('http://example.com/hook'), /HTTPS/);
+    assert.equal(assertSafeWebhookUrl('https://hooks.example.com/studio33'), 'https://hooks.example.com/studio33');
+
+    // Storyboard diversity across 40 DOP presets + cost + FCPXML/EDL
+    const plan = planCinemaStoryboard({
+      title: 'How Local AI Works',
+      beats: ['Shock hook', 'Hardware setup', 'CPU pipeline', 'Benchmark proof', 'Cost twist', 'Final payoff'],
+      engine: 'higgsfield_cloud',
+      orientation: 'vertical',
+      castIds: ['host-01'],
+    });
+    assert.equal(plan.shots.length, 6);
+    assert.equal(new Set(plan.shots.map((s) => s.cameraPresetId)).size, 6);
+    assert.ok(plan.totalEstimatedUsd > 0 && plan.totalDurationSec > 0);
+    assert.ok(plan.fcpxml.includes('width="1080" height="1920"') && plan.edl.includes('006  AX'));
+
+    // Loopback signed webhook delivery & HMAC verification
+    let receivedBody = '';
+    let receivedSig = '';
+    let receivedEvent = '';
+    const srv = http.createServer((req, res) => {
+      receivedSig = String(req.headers['x-estudio33-signature'] || '');
+      receivedEvent = String(req.headers['x-estudio33-event'] || '');
+      const chunks: Buffer[] = [];
+      req.on('data', (c) => chunks.push(Buffer.from(c)));
+      req.on('end', () => {
+        receivedBody = Buffer.concat(chunks).toString('utf8');
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end('{"ok":true}');
+      });
+    });
+    await new Promise<void>((r) => srv.listen(0, '127.0.0.1', () => r()));
+    const { port } = srv.address() as { port: number };
+    try {
+      const created = createWebhook({
+        id: 'wh-test-1',
+        label: 'Local n8n Test',
+        url: `http://127.0.0.1:${port}/hook`,
+        events: ['episode.ready'],
+      });
+      assert.ok(created.signingSecret.startsWith('whsec_'));
+      const listed = listWebhooks();
+      assert.ok(listed.some((w) => w.id === 'wh-test-1' && !('secret' in w) && w.secret_hint.endsWith('…')));
+
+      const res = await dispatchStudioWebhook('episode.ready', { episodeId: 'demo-ep' });
+      assert.equal(res.length, 1);
+      assert.equal(res[0]!.ok, true);
+      assert.equal(receivedEvent, 'episode.ready');
+      assert.equal(verifyWebhookSignature({ rawBody: receivedBody, header: receivedSig, secret: created.signingSecret }), true);
+      assert.equal(verifyWebhookSignature({ rawBody: receivedBody, header: receivedSig, secret: 'whsec_wrongsecret0000' }), false);
+      assert.equal(deleteWebhook('wh-test-1'), true);
     } finally {
       srv.close();
     }

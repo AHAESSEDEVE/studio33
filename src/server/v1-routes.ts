@@ -34,6 +34,15 @@ import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus } from '../core/openclip.ts';
 import { buildCmx3600Edl, buildFcpxml, loadEpisodeTimelineInput } from '../core/nle-export.ts';
+import {
+  createWebhook,
+  deleteWebhook,
+  listWebhooks,
+  sendTestWebhookPing,
+  WEBHOOK_EVENTS,
+  type WebhookEventType,
+} from '../core/webhooks.ts';
+import { planCinemaStoryboard } from '../cinema/storyboard-batch.ts';
 
 // Sliding-window in-memory rate limiter for /api/v1/* (protects local CPU & vault endpoints).
 const RATE_BUCKETS = new Map<string, number[]>();
@@ -73,7 +82,7 @@ export function buildOpenApiSpec(port: number) {
     openapi: '3.1.0',
     info: {
       title: 'Estúdio 33 Local API',
-      version: '1.2.0',
+      version: '1.3.0',
       description: 'Local-first programmable video studio, Cinema 33 dual-engine router (CPU 2.5D / ComfyUI / Higgsfield BYOK), and sandboxed Agent Code Studio API.',
     },
     servers: [{ url: `http://127.0.0.1:${port}` }],
@@ -87,6 +96,9 @@ export function buildOpenApiSpec(port: number) {
       '/api/v1/cinema/status': { get: { summary: 'Cinema 33 engines status', security: [{ bearerAuth: [] }] } },
       '/api/v1/cinema/presets': { get: { summary: `List ${CAMERA_PRESETS.length} DOP camera presets`, security: [{ bearerAuth: [] }] } },
       '/api/v1/cinema/estimate': { post: { summary: 'Estimate cost for a shot across engines', security: [{ bearerAuth: [] }] } },
+      '/api/v1/cinema/storyboard': { post: { summary: 'Plan multi-shot storyboard with 40 DOP presets + FCPXML/EDL export', security: [{ bearerAuth: [] }] } },
+      '/api/v1/webhooks': { get: { summary: 'List outbound signed webhooks (UI CSRF only)' }, post: { summary: 'Register HMAC-SHA256 webhook (UI CSRF only)' } },
+      '/api/v1/webhooks/test': { post: { summary: 'Send signed test.ping event (UI CSRF only)' } },
       '/api/v1/cinema/cast': { get: { summary: 'List persistent cast/elements' }, post: { summary: 'Create/update persona' } },
       '/api/v1/scenes': { get: { summary: 'List sandboxed agent scenes' }, post: { summary: 'Save audited HTML scene' } },
       '/api/v1/scenes/generate': { post: { summary: 'Procedurally or AI-generate an audited scene' } },
@@ -168,7 +180,7 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const disk = getDiskStatus();
     sendJson(res, 200, {
       ok: true,
-      version: '1.2.0',
+      version: '1.3.0',
       storage: { available: disk.available, freeGb: disk.freeGb, totalGb: disk.totalGb, lowSpace: disk.lowSpace },
       counts: { episodes: listEpisodesSummary().length, scenes: listAgentScenes().length, presets: CAMERA_PRESETS.length },
     });
@@ -447,6 +459,71 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     } catch (err) {
       sendJson(res, 400, { error: redactSecrets((err as Error).message) });
     }
+    return true;
+  }
+  // Admin-only UI CSRF routes for outbound webhooks (API keys cannot create/delete exfil targets)
+  if (pathname === '/api/v1/webhooks' && method === 'GET') {
+    const auth = checkV1Auth(req, csrfToken, 'read', true);
+    if (!auth.ok) { sendJson(res, 403, { error: auth.error }); return true; }
+    sendJson(res, 200, { ok: true, eventsAvailable: WEBHOOK_EVENTS, webhooks: listWebhooks() });
+    return true;
+  }
+  if (pathname === '/api/v1/webhooks' && method === 'POST') {
+    const auth = checkV1Auth(req, csrfToken, 'read', true);
+    if (!auth.ok) { sendJson(res, 403, { error: auth.error }); return true; }
+    const body = await readJsonBody(req);
+    try {
+      const created = createWebhook({
+        id: body.id ? String(body.id) : undefined,
+        label: String(body.label || 'Automation Webhook'),
+        url: String(body.url || ''),
+        events: Array.isArray(body.events) ? (body.events.map(String) as WebhookEventType[]) : undefined,
+        secret: body.secret ? String(body.secret) : undefined,
+      });
+      logAudit(db, auth.actor, 'webhook_created', { id: created.webhook.id, url: created.webhook.url });
+      sendJson(res, 201, { ok: true, ...created });
+    } catch (err) {
+      sendJson(res, 400, { error: (err as Error).message });
+    }
+    return true;
+  }
+  if (pathname === '/api/v1/webhooks' && method === 'DELETE') {
+    const auth = checkV1Auth(req, csrfToken, 'read', true);
+    if (!auth.ok) { sendJson(res, 403, { error: auth.error }); return true; }
+    const body = await readJsonBody(req);
+    const ok = deleteWebhook(String(body.id || ''));
+    logAudit(db, auth.actor, 'webhook_deleted', { id: String(body.id || ''), ok });
+    sendJson(res, ok ? 200 : 404, { ok });
+    return true;
+  }
+  if (pathname === '/api/v1/webhooks/test' && method === 'POST') {
+    const auth = checkV1Auth(req, csrfToken, 'read', true);
+    if (!auth.ok) { sendJson(res, 403, { error: auth.error }); return true; }
+    const body = await readJsonBody(req);
+    try {
+      const ping = await sendTestWebhookPing(String(body.id || ''));
+      sendJson(res, ping.ok ? 200 : 502, ping);
+    } catch (err) {
+      sendJson(res, 400, { error: (err as Error).message });
+    }
+    return true;
+  }
+  if (pathname === '/api/v1/cinema/storyboard' && method === 'POST') {
+    const auth = checkV1Auth(req, csrfToken, 'read');
+    if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
+    const body = await readJsonBody(req);
+    const title = String(body.title || '').trim();
+    if (!title) { sendJson(res, 400, { error: 'title is required.' }); return true; }
+    const plan = planCinemaStoryboard({
+      id: body.id ? String(body.id) : undefined,
+      title,
+      beats: Array.isArray(body.beats) ? body.beats.map(String) : undefined,
+      engine: (body.engine === 'comfyui_local' || body.engine === 'higgsfield_cloud') ? body.engine : 'cinema_25d_cpu',
+      orientation: body.orientation === 'vertical' ? 'vertical' : 'horizontal',
+      shotCount: body.shotCount ? Number(body.shotCount) : undefined,
+      castIds: Array.isArray(body.castIds) ? body.castIds.map(String) : undefined,
+    });
+    sendJson(res, 200, { ok: true, plan });
     return true;
   }
   if (pathname === '/api/v1/episodes' && method === 'GET') {

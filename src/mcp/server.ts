@@ -31,6 +31,8 @@ import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { DEFAULT_CAPTION_STYLES, getDiskStatus, getOpenClipStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
 import { buildCmx3600Edl, buildFcpxml, loadEpisodeTimelineInput } from '../core/nle-export.ts';
+import { listWebhooks } from '../core/webhooks.ts';
+import { planCinemaStoryboard } from '../cinema/storyboard-batch.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 
 interface JsonRpcReq {
@@ -200,6 +202,28 @@ const MCP_TOOLS = [
       additionalProperties: false,
     },
   },
+  {
+    name: 'studio_plan_storyboard',
+    description: 'Build a multi-shot Cinema 33 storyboard plan with diverse DOP presets (from all 40), cost estimates, and FCPXML/EDL export.',
+    inputSchema: {
+      type: 'object',
+      required: ['title'],
+      properties: {
+        title: { type: 'string' },
+        beats: { type: 'array', items: { type: 'string' } },
+        engine: { type: 'string', enum: ['cinema_25d_cpu', 'comfyui_local', 'higgsfield_cloud'] },
+        orientation: { type: 'string', enum: ['horizontal', 'vertical'] },
+        shotCount: { type: 'number' },
+        castIds: { type: 'array', items: { type: 'string' } },
+      },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'studio_list_webhooks',
+    description: 'List configured outbound automation webhooks (masked secret hints only, never exposes signing secrets).',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
 ];
 
 function listEpisodesSafe() {
@@ -352,6 +376,22 @@ export async function dispatchMcpTool(name: string, args: Record<string, unknown
       clipCount: tl.clips.length,
       content,
     };
+  }
+  if (name === 'studio_plan_storyboard') {
+    const title = String(args.title || '').trim();
+    if (!title) throw new Error('title is required.');
+    const plan = planCinemaStoryboard({
+      title,
+      beats: Array.isArray(args.beats) ? args.beats.map(String) : undefined,
+      engine: (args.engine === 'comfyui_local' || args.engine === 'higgsfield_cloud') ? args.engine : 'cinema_25d_cpu',
+      orientation: args.orientation === 'vertical' ? 'vertical' : 'horizontal',
+      shotCount: typeof args.shotCount === 'number' ? args.shotCount : undefined,
+      castIds: Array.isArray(args.castIds) ? args.castIds.map(String) : undefined,
+    });
+    return { ok: true, plan };
+  }
+  if (name === 'studio_list_webhooks') {
+    return { webhooks: listWebhooks() };
   }
   throw new Error(`Unknown MCP tool: ${name}`);
 }

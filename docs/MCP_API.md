@@ -17,11 +17,13 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 }
 ```
 
-### Tools exposed (15)
+### Tools exposed (17)
 - `studio_status` — disk free space, active AI engine, Cinema 33 engines, counts
 - `studio_list_camera_presets` — 40 DOP camera presets (lens, aperture, curves)
 - `studio_list_cast` / `studio_save_cast` — persistent character/location/prop personas (anti-deepfake consent enforced)
 - `studio_estimate_shot` — cost estimator across `cinema_25d_cpu`, `comfyui_local`, `higgsfield_cloud`
+- `studio_plan_storyboard` — multi-shot storyboard planner with preset diversity, costs, and FCPXML/EDL export
+- `studio_list_webhooks` — configured outbound automation webhooks (masked secret hints only)
 - `studio_create_agent_scene` — create/generate a sandboxed offline HTML/SVG/CSS HyperFrames scene (static security gate + strict CSP)
 - `studio_list_agent_scenes` / `studio_audit_agent_scene` / `studio_render_agent_scene`
 - `studio_list_caption_styles` — 12 animated Lato/libass caption themes
@@ -42,6 +44,9 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 | `GET` | `/api/v1/cinema/status` | `read` | Dual-engine status (`cpu`, `comfyui`, `higgsfield`) |
 | `GET` | `/api/v1/cinema/presets` | `read` | 40 DOP camera presets |
 | `POST` | `/api/v1/cinema/estimate` | `read` | Cost estimate per shot |
+| `POST` | `/api/v1/cinema/storyboard` | `read` | Multi-shot storyboard plan + FCPXML/EDL |
+| `GET/POST/DELETE` | `/api/v1/webhooks` | UI CSRF only | Outbound HMAC-SHA256 automation webhooks |
+| `POST` | `/api/v1/webhooks/test` | UI CSRF only | Signed `test.ping` verification |
 | `GET` | `/api/v1/cinema/cast` | `read` | Persistent cast/elements list |
 | `POST` | `/api/v1/cinema/cast` | `cinema:write` | Save persona/element |
 | `GET` | `/api/v1/scenes` | `read` | List sandboxed agent scenes |

@@ -51,7 +51,7 @@
 ## Qué incluye
 - **Cinema Editorial Engine v2:** 6 layouts profesionales (`metric_hero`, `waterfall` acumulativo, `comparison VS`, `map_flow SVG`, `timeline`, `checklist`).
 - **Cinema 33 (alternativa y conector Higgsfield):** 30 presets de cámara DOP, elenco persistente anti-deepfake, Cinema 2.5D CPU gratis, ComfyUI (`Wan 2.2`, `LTX-2`, `LivePortrait`) y `api.higgsfield.ai` BYOK con HMAC `whsec_` y descarga segura.
-- **Agent Code Studio + MCP (15 tools) + API v1 (OpenAPI 3.1) + FCPXML/EDL:** escenas offline auditadas con `CSP default-src 'none'` (6 templates incl. `bar_race` y `kpi_ticker`) + rate-limit + exportación para DaVinci Resolve/Final Cut.
+- **Agent Code Studio + MCP (17 tools) + API v1 (OpenAPI 3.1) + Webhooks + FCPXML/EDL:** escenas offline auditadas con `CSP default-src 'none'`, webhooks HMAC-SHA256, storyboard multi-shot y exportación para DaVinci Resolve/Final Cut.
 - **12 idiomas en la interfaz (incl. IT y Árabe RTL):** `PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어`, `हिन्दी`, `IT`, `العربية`.
 
 > Si Estúdio 33 te resulta útil, déjanos una **⭐ Star** en GitHub para apoyar herramientas open-source locales.
