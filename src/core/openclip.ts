@@ -26,6 +26,7 @@ export const OPENCLIP_OUT_DIR = join(OUTPUT_DIR, '_openclip');
 export const ALLOWED_CAPTION_STYLES = new Set([
   'none', 'classic_white', 'yellow_bold', 'neon_green', 'highlight_yellow',
   'white_box', 'purple_glow', 'tiktok_style', 'minimal_clean', 'viral_word',
+  'editorial_mint', 'clean_mono', 'vermilion_pulse',
 ]);
 
 const MAX_YT_DURATION_SEC = 90 * 60; // 90 min
@@ -477,6 +478,9 @@ export function getOpenClipStatusSyncSnapshot(): OpenClipStatus {
       { id: 'purple_glow', name: 'Purple Glow', animation: 'word_by_word' },
       { id: 'viral_word', name: 'Viral Word', animation: 'one_word' },
       { id: 'minimal_clean', name: 'Minimal Clean', animation: 'word_by_word' },
+      { id: 'editorial_mint', name: 'Editorial Mint', animation: 'highlight' },
+      { id: 'clean_mono', name: 'Clean Mono', animation: 'word_by_word' },
+      { id: 'vermilion_pulse', name: 'Vermilion Pulse', animation: 'highlight' },
     ],
     running: clipProgress.running,
     runningEpisodeId: clipProgress.target,

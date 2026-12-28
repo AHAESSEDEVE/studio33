@@ -19,7 +19,7 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 
 ### Tools exposed
 - `studio_status` — disk free space, active AI engine, Cinema 33 engines, counts
-- `studio_list_camera_presets` — 30 DOP camera presets (lens, aperture, curves)
+- `studio_list_camera_presets` — 40 DOP camera presets (lens, aperture, curves)
 - `studio_list_cast` / `studio_save_cast` — persistent character/location/prop personas (anti-deepfake consent enforced)
 - `studio_estimate_shot` — cost estimator across `cinema_25d_cpu`, `comfyui_local`, `higgsfield_cloud`
 - `studio_create_agent_scene` — create/generate a sandboxed offline HTML/SVG/CSS HyperFrames scene (static security gate + strict CSP)
@@ -38,7 +38,7 @@ Compatible with **Claude Code**, **Cursor**, **VS Code**, **Codex**, and **Antig
 | `GET` | `/api/v1/health` | public (loopback) | Health & counts |
 | `GET` | `/api/v1/openapi.json` | public (loopback) | OpenAPI 3.1 schema |
 | `GET` | `/api/v1/cinema/status` | `read` | Dual-engine status (`cpu`, `comfyui`, `higgsfield`) |
-| `GET` | `/api/v1/cinema/presets` | `read` | 30 DOP camera presets |
+| `GET` | `/api/v1/cinema/presets` | `read` | 40 DOP camera presets |
 | `POST` | `/api/v1/cinema/estimate` | `read` | Cost estimate per shot |
 | `GET` | `/api/v1/cinema/cast` | `read` | Persistent cast/elements list |
 | `POST` | `/api/v1/cinema/cast` | `cinema:write` | Save persona/element |

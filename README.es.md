@@ -27,7 +27,7 @@
 <table>
   <tr>
     <td width="50%" align="center"><img src="assets/github/demos/ui-studio.png" width="100%" /><br/><sub><b>Studio 1-Click</b></sub></td>
-    <td width="50%" align="center"><img src="assets/github/demos/ui-cinema.png" width="100%" /><br/><sub><b>Cinema 33 · 30 DOP</b></sub></td>
+    <td width="50%" align="center"><img src="assets/github/demos/ui-cinema.png" width="100%" /><br/><sub><b>Cinema 33 · 40 DOP</b></sub></td>
   </tr>
   <tr>
     <td width="50%" align="center"><img src="assets/github/demos/v2-hero.png" width="100%" /><br/><sub><b>metric_hero</b></sub></td>
@@ -51,7 +51,7 @@
 ## Qué incluye
 - **Cinema Editorial Engine v2:** 6 layouts profesionales (`metric_hero`, `waterfall` acumulativo, `comparison VS`, `map_flow SVG`, `timeline`, `checklist`).
 - **Cinema 33 (alternativa y conector Higgsfield):** 30 presets de cámara DOP, elenco persistente anti-deepfake, Cinema 2.5D CPU gratis, ComfyUI (`Wan 2.2`, `LTX-2`, `LivePortrait`) y `api.higgsfield.ai` BYOK con HMAC `whsec_` y descarga segura.
-- **Agent Code Studio + MCP (12 tools) + API v1 (OpenAPI 3.1):** escenas offline auditadas con `CSP default-src 'none'`.
+- **Agent Code Studio + MCP (14 tools) + API v1 (OpenAPI 3.1):** escenas offline auditadas con `CSP default-src 'none'` (6 templates incl. `bar_race` y `kpi_ticker`) + rate-limit.
 - **10 idiomas en la interfaz:** `PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어`, `हिन्दी`.
 
 > Si Estúdio 33 te resulta útil, déjanos una **⭐ Star** en GitHub para apoyar herramientas open-source locales.

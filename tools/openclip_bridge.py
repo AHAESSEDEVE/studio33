@@ -57,12 +57,51 @@ def _patch_caption_fonts() -> None:
         if f in ("Arial-Bold", "Arial-Black", "Arial"):
             style["font"] = "Lato"
 
+    # Register Studio 33 broadcast caption themes safely using an existing preset as template.
+    base_hl = dict(captioner.CAPTION_STYLES.get("highlight_yellow") or next(iter(captioner.CAPTION_STYLES.values()), {}))
+    base_min = dict(captioner.CAPTION_STYLES.get("minimal_clean") or base_hl)
+    if base_hl:
+        custom_styles = {
+            "editorial_mint": {
+                **base_hl,
+                "name": "Editorial Mint",
+                "font": "Lato",
+                "primary_color": "&H00EBF2F5",
+                "highlight_color": "&H009DE52E",
+                "outline_color": "&H000C0908",
+                "animation": "highlight",
+            },
+            "clean_mono": {
+                **base_min,
+                "name": "Clean Mono",
+                "font": "DejaVu Sans Mono",
+                "primary_color": "&H00F0ECE4",
+                "highlight_color": "&H005AB8E8",
+                "outline_color": "&H000C0908",
+                "back_color": "&H990C0908",
+                "animation": "word_by_word",
+            },
+            "vermilion_pulse": {
+                **base_hl,
+                "name": "Vermilion Pulse",
+                "font": "Lato",
+                "primary_color": "&H00F5F2EB",
+                "highlight_color": "&H00375BFF",
+                "outline_color": "&H000C0908",
+                "animation": "highlight",
+            },
+        }
+        for key, spec in custom_styles.items():
+            if key not in captioner.CAPTION_STYLES:
+                captioner.CAPTION_STYLES[key] = spec
+
 
 def _cmd_status(backend_dir: str) -> dict:
     import mediapipe  # type: ignore
     import captioner  # type: ignore
     import ffbin  # type: ignore
 
+    _patch_caption_fonts()
     face_model = os.path.join(backend_dir, "blaze_face_short_range.tflite")
     land_model = os.path.join(backend_dir, "face_landmarker.task")
     return {

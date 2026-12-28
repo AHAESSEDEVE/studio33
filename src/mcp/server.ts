@@ -18,16 +18,18 @@ import { CAMERA_PRESETS } from '../cinema/camera-presets.ts';
 import { listCastElements, saveCastElement } from '../cinema/cast-store.ts';
 import { estimateCinemaShot, getCinemaEngineSummary, type CinemaEngine } from '../cinema/router.ts';
 import {
+  ALLOWED_PROCEDURAL_VARIANTS,
   auditAgentSceneCode,
   generateAgentSceneWithOptionalAI,
   listAgentScenes,
+  renderAgentSceneToMp4,
   saveAgentScene,
   type ProceduralVariant,
 } from '../agents/code-studio.ts';
 import { listSavedViralIdeas } from '../core/trends.ts';
 import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
-import { getDiskStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
+import { getDiskStatus, getOpenClipStatus, loadEpisodeTranscript, suggestViralClipsHeuristic } from '../core/openclip.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
 
 interface JsonRpcReq {
@@ -45,7 +47,7 @@ const MCP_TOOLS = [
   },
   {
     name: 'studio_list_camera_presets',
-    description: 'List all 30 DOP cinematic camera presets with lens/aperture specs and cross-engine curves.',
+    description: `List all ${CAMERA_PRESETS.length} DOP cinematic camera presets with lens/aperture specs and cross-engine curves.`,
     inputSchema: {
       type: 'object',
       properties: { category: { type: 'string', description: 'Optional filter: push, pull, pan, orbital, aerial, handheld, optical, dramatic' } },
@@ -101,7 +103,7 @@ const MCP_TOOLS = [
         title: { type: 'string' },
         prompt: { type: 'string' },
         html: { type: 'string', description: 'Optional custom HTML scene code (strictly audited offline)' },
-        variant: { type: 'string', enum: ['orbital_hud', 'data_pulse', 'kinetic_quote', 'split_reveal'] },
+        variant: { type: 'string', enum: [...ALLOWED_PROCEDURAL_VARIANTS] },
         cameraPresetId: { type: 'string' },
         orientation: { type: 'string', enum: ['horizontal', 'vertical'] },
         durationSec: { type: 'number' },
@@ -166,6 +168,21 @@ const MCP_TOOLS = [
         minSec: { type: 'number' },
         maxSec: { type: 'number' },
       },
+      additionalProperties: false,
+    },
+  },
+  {
+    name: 'studio_list_caption_styles',
+    description: 'List all 12 animated Lato/libass caption themes supported by OpenClip 9:16 auto-clipping.',
+    inputSchema: { type: 'object', properties: {}, additionalProperties: false },
+  },
+  {
+    name: 'studio_render_agent_scene',
+    description: 'Render an approved sandboxed Agent Code Studio scene directly to H.264 MP4 via local HyperFrames.',
+    inputSchema: {
+      type: 'object',
+      required: ['id'],
+      properties: { id: { type: 'string' } },
       additionalProperties: false,
     },
   },
@@ -295,6 +312,17 @@ export async function dispatchMcpTool(name: string, args: Record<string, unknown
       maxSec: typeof args.maxSec === 'number' ? args.maxSec : 40,
     });
     return { episodeId: epId, transcriptSource: tr.source, suggestions };
+  }
+  if (name === 'studio_list_caption_styles') {
+    const status = await getOpenClipStatus();
+    return { count: status.captionStyles.length, styles: status.captionStyles };
+  }
+  if (name === 'studio_render_agent_scene') {
+    const sceneId = String(args.id || '').trim();
+    if (!sceneId) throw new Error('id is required.');
+    const rendered = await renderAgentSceneToMp4(sceneId);
+    logAudit(db, 'mcp_agent', 'agent_scene_rendered', { id: sceneId });
+    return rendered;
   }
   throw new Error(`Unknown MCP tool: ${name}`);
 }

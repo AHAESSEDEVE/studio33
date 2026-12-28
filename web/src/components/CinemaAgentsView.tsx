@@ -220,7 +220,7 @@ export const CinemaAgentsView: React.FC<Props> = ({ data, loading, postJson, set
   // Agent Code Studio state
   const [scTitle, setScTitle] = useState('AI Revenue Surge');
   const [scPrompt, setScPrompt] = useState('Clean animated editorial hook showing revenue momentum with crisp contrast.');
-  const [scVariant, setScVariant] = useState<'orbital_hud' | 'data_pulse' | 'kinetic_quote' | 'split_reveal'>('orbital_hud');
+  const [scVariant, setScVariant] = useState<'orbital_hud' | 'data_pulse' | 'kinetic_quote' | 'split_reveal' | 'bar_race' | 'kpi_ticker'>('orbital_hud');
   const [scOrient, setScOrient] = useState<'horizontal' | 'vertical'>('horizontal');
   const [scUseAi, setScUseAi] = useState(false);
   const [customHtml, setCustomHtml] = useState('');
@@ -416,6 +416,8 @@ export const CinemaAgentsView: React.FC<Props> = ({ data, loading, postJson, set
                 <option value="data_pulse">Data Pulse SVG</option>
                 <option value="kinetic_quote">Kinetic Quote</option>
                 <option value="split_reveal">Split Reveal</option>
+                <option value="bar_race">Bar Chart Race</option>
+                <option value="kpi_ticker">KPI Ticker</option>
               </select>
               <select value={scOrient} onChange={(e) => setScOrient(e.target.value as typeof scOrient)}>
                 <option value="horizontal">16:9</option>

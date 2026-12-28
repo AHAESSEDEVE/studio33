@@ -67,9 +67,9 @@
 Um painel **100% local** (`http://127.0.0.1:4317`) feito em **TypeScript (Node 24 + React + Vite)** com ponte Python para **`aionixOS/Openclip`** (`MediaPipe` + `FFmpeg` + `libass`).
 
 - **Cinema Editorial Engine v2 (6 layouts)** — `metric_hero`, ponte cumulativa **`waterfall`**, comparativo **`VS`**, fluxo **`map_flow` SVG**, **`timeline`** e **`checklist`**, com *title slate* e legendas *lower-third* karaokê.
-- **Cinema 33 (alternativa & conector Higgsfield)** — **30 presets de câmera DOP**, **Elenco persistente (`Cast`)** anti-deepfake, motor **Cinema 2.5D CPU (R\$ 0)**, adaptador **ComfyUI** (`Wan 2.2`, `LTX-2`, `LivePortrait`) e cliente oficial **`api.higgsfield.ai` BYOK**.
-- **Agent Code Studio + MCP Server + API v1** — agentes programam cenas animadas em **sandbox offline com CSP estrito (`default-src 'none'`)**, servidor **`stdio` MCP (`12 tools`)** para Claude Code/Cursor/Antigravity e API REST **`/api/v1/*`** com **OpenAPI 3.1** e chaves `est33_` em hash SHA-256.
-- **Cortar YouTube → Shorts/Reels/TikTok 9:16 automático (`OpenClip`)** — legenda automática sem duplicar, tracking facial MediaPipe ou **`fit_blur_16x9`** para vídeos sem rosto, 9 estilos `Lato`.
+- **Cinema 33 (alternativa & conector Higgsfield)** — **40 presets de câmera DOP**, **Elenco persistente (`Cast`)** anti-deepfake, motor **Cinema 2.5D CPU (R\$ 0)**, adaptador **ComfyUI** (`Wan 2.2`, `LTX-2`, `LivePortrait`) e cliente oficial **`api.higgsfield.ai` BYOK**.
+- **Agent Code Studio + MCP Server + API v1** — agentes programam cenas animadas (6 templates incl. `bar_race` e `kpi_ticker`) em **sandbox offline com CSP estrito (`default-src 'none'`)**, servidor **`stdio` MCP (`14 tools`)** para Claude Code/Cursor/Antigravity e API REST **`/api/v1/*`** com **OpenAPI 3.1**, rate-limit e chaves `est33_` em hash SHA-256.
+- **Cortar YouTube → Shorts/Reels/TikTok 9:16 automático (`OpenClip`)** — legenda automática sem duplicar, tracking facial MediaPipe ou **`fit_blur_16x9`** para vídeos sem rosto, 12 estilos `Lato` (incl. `editorial_mint`, `clean_mono`, `vermilion_pulse`).
 - **9 motores de voz + Radar ao vivo de Tecnologia & IA** — 5 feeds RSS filtrados a cada 15 min, `dry_run`, loopback `127.0.0.1` e cofre `AES-256-GCM`.
 - **10 idiomas & instalação em 1 comando** — `PT-BR`, `PT-PT`, `EN`, `ES`, `中文`, `FR`, `DE`, `日本語`, `한국어` e `हिन्दी`, rodando em **Windows, macOS, Linux e Docker**.
 

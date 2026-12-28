@@ -63,7 +63,14 @@ const BLOCK_RULES: Array<{ rule: string; re: RegExp; message: string }> = [
   { rule: 'storage_cookie', re: /\b(localStorage|sessionStorage|indexedDB|document\.cookie)\b/i, message: 'Browser storage/cookies are forbidden.' },
   { rule: 'frame_escape', re: /\b(window\.parent|window\.top|window\.opener|postMessage\s*\()/i, message: 'Window hierarchy escapes and postMessage are forbidden.' },
   { rule: 'remote_url', re: /(src|href)\s*=\s*["']https?:\/\/|url\(\s*["']?https?:\/\//i, message: 'Remote http(s) asset URLs are forbidden (use inline SVG/CSS or data: URI).' },
-  { rule: 'html_data_uri', re: /data\s*:\s*text\/html/i, message: 'data:text/html URIs are forbidden.' },
+  { rule: 'html_data_uri', re: /data\s*:\s*(text\/html|application\/javascript|text\/javascript|image\/svg\+xml)/i, message: 'Active data: URIs (text/html, JS, svg+xml) are forbidden.' },
+  { rule: 'base_hijack', re: /<base\b/i, message: '<base> tags are forbidden to prevent URL resolution hijacking.' },
+  { rule: 'formaction_attr', re: /\bformaction\s*=/i, message: 'formaction attributes are forbidden.' },
+  { rule: 'srcdoc_attr', re: /\bsrcdoc\s*=/i, message: 'srcdoc attributes are forbidden.' },
+  { rule: 'svg_foreign_object', re: /<foreignObject\b/i, message: 'SVG <foreignObject> elements are forbidden in sandboxed scenes.' },
+  { rule: 'css_import_exfil', re: /@import\b/i, message: 'CSS @import rules are forbidden (keep styles inline offline).' },
+  { rule: 'inline_event_nav', re: /\b(window\.open\s*\(|location\.(href|assign|replace)\s*[=(])/i, message: 'Navigation redirects and window.open() are forbidden.' },
+  { rule: 'worker_spawn', re: /\b(new\s+(Shared)?Worker\s*\(|navigator\.serviceWorker)/i, message: 'Web Workers and Service Workers are forbidden.' },
 ];
 
 export function auditAgentSceneCode(rawHtml: string): SceneSecurityAudit {
@@ -114,7 +121,16 @@ function esc(s: string): string {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
 
-export type ProceduralVariant = 'orbital_hud' | 'data_pulse' | 'kinetic_quote' | 'split_reveal';
+export const ALLOWED_PROCEDURAL_VARIANTS = [
+  'orbital_hud',
+  'data_pulse',
+  'kinetic_quote',
+  'split_reveal',
+  'bar_race',
+  'kpi_ticker',
+] as const;
+
+export type ProceduralVariant = (typeof ALLOWED_PROCEDURAL_VARIANTS)[number];
 
 export function buildProceduralAgentScene(params: {
   id: string;
@@ -147,14 +163,30 @@ export function buildProceduralAgentScene(params: {
         </svg>`
       : variant === 'split_reveal'
         ? `<div class="split-bars"><div class="sb" id="sb-a"><span>BEFORE</span><strong>01</strong></div><div class="sb accent" id="sb-b"><span>AFTER</span><strong>33</strong></div></div>`
-        : variant === 'kinetic_quote'
-          ? `<div class="quote-mark">“</div>`
-          : `<svg id="viz" viewBox="0 0 420 420" width="${vert ? 360 : 340}" height="${vert ? 360 : 340}">
-              <circle cx="210" cy="210" r="176" fill="none" stroke="rgba(245,240,230,0.12)" stroke-width="2" stroke-dasharray="6 10"/>
-              <circle id="orb-ring" cx="210" cy="210" r="142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-dasharray="892" stroke-dashoffset="892" transform="rotate(-90 210 210)"/>
-              <circle id="orb-core" cx="210" cy="210" r="52" fill="#e8b85a26" stroke="#e8b85a" stroke-width="3"/>
-              <text x="210" y="220" text-anchor="middle" fill="#f5f2eb" font-size="34" font-weight="900" font-family="DejaVu Sans Mono, monospace">33</text>
-            </svg>`;
+        : variant === 'bar_race'
+          ? `<div class="race-box" id="race-box">
+              <div class="race-row"><span>OPEN33</span><div class="race-track"><div class="race-fill r-lead" id="rb-0"></div></div><strong id="rv-0">94</strong></div>
+              <div class="race-row"><span>LOCAL CPU</span><div class="race-track"><div class="race-fill r-mint" id="rb-1"></div></div><strong id="rv-1">88</strong></div>
+              <div class="race-row"><span>COMFYUI</span><div class="race-track"><div class="race-fill r-gold" id="rb-2"></div></div><strong id="rv-2">76</strong></div>
+              <div class="race-row"><span>LEGACY</span><div class="race-track"><div class="race-fill r-dim" id="rb-3"></div></div><strong id="rv-3">42</strong></div>
+            </div>`
+          : variant === 'kpi_ticker'
+            ? `<div class="kpi-wrap">
+                <div class="kpi-grid">
+                  <div class="kpi-card" id="kc-0"><span>SPEED</span><strong>3.4×</strong><em class="pos">▲ +240%</em></div>
+                  <div class="kpi-card" id="kc-1"><span>LOCAL COST</span><strong>\$0.00</strong><em class="pos">▲ CPU</em></div>
+                  <div class="kpi-card" id="kc-2"><span>RETENTION</span><strong>78%</strong><em class="gold">▲ +19pts</em></div>
+                </div>
+                <div class="ticker-strip"><div class="ticker-track" id="ticker-track"><span>STUDIO 33 LIVE</span><span>•</span><span>1080P30 H.264</span><span>•</span><span>40 DOP PRESETS</span><span>•</span><span>MCP 14 TOOLS</span><span>•</span><span>OPEN33.TECH</span><span>•</span><span>STUDIO 33 LIVE</span><span>•</span><span>1080P30 H.264</span></div></div>
+              </div>`
+            : variant === 'kinetic_quote'
+              ? `<div class="quote-mark">“</div>`
+              : `<svg id="viz" viewBox="0 0 420 420" width="${vert ? 360 : 340}" height="${vert ? 360 : 340}">
+                  <circle cx="210" cy="210" r="176" fill="none" stroke="rgba(245,240,230,0.12)" stroke-width="2" stroke-dasharray="6 10"/>
+                  <circle id="orb-ring" cx="210" cy="210" r="142" fill="none" stroke="${accent}" stroke-width="8" stroke-linecap="round" stroke-dasharray="892" stroke-dashoffset="892" transform="rotate(-90 210 210)"/>
+                  <circle id="orb-core" cx="210" cy="210" r="52" fill="#e8b85a26" stroke="#e8b85a" stroke-width="3"/>
+                  <text x="210" y="220" text-anchor="middle" fill="#f5f2eb" font-size="34" font-weight="900" font-family="DejaVu Sans Mono, monospace">33</text>
+                </svg>`;
 
   return injectSandboxCsp(`<!DOCTYPE html>
 <html lang="en">
@@ -176,6 +208,25 @@ export function buildProceduralAgentScene(params: {
   .sb.accent{border-color:${accent};background:${accent}1c;}
   .sb span{font-family:"DejaVu Sans Mono",monospace;font-size:18px;color:#a09a8e;letter-spacing:0.14em;}
   .sb strong{font-family:"DejaVu Sans Mono",monospace;font-size:78px;color:#f5f2eb;}
+  .race-box{width:${vert ? 900 : 1140}px;display:flex;flex-direction:column;gap:18px;padding:30px 36px;border-radius:22px;background:rgba(15,18,24,0.88);border:1px solid rgba(245,240,230,0.14);}
+  .race-row{display:grid;grid-template-columns:${vert ? '180px 1fr 78px' : '190px 1fr 84px'};align-items:center;gap:18px;font-family:"DejaVu Sans Mono",monospace;}
+  .race-row span{text-align:left;font-size:20px;font-weight:800;letter-spacing:0.08em;color:#d8d2c6;}
+  .race-row strong{text-align:right;font-size:28px;color:#f5f2eb;}
+  .race-track{height:30px;border-radius:999px;background:rgba(245,240,230,0.08);overflow:hidden;}
+  .race-fill{height:100%;width:0%;border-radius:999px;}
+  .r-lead{background:linear-gradient(90deg,#e8b85a,${accent});}
+  .r-mint{background:linear-gradient(90deg,#1ea974,#2ee59d);}
+  .r-gold{background:linear-gradient(90deg,#c59236,#e8b85a);}
+  .r-dim{background:linear-gradient(90deg,#4c5362,#737d91);}
+  .kpi-wrap{width:${vert ? 900 : 1240}px;display:flex;flex-direction:column;gap:20px;}
+  .kpi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .kpi-card{padding:26px 24px;border-radius:20px;background:rgba(15,18,24,0.92);border:1px solid rgba(245,240,230,0.14);display:flex;flex-direction:column;gap:8px;text-align:left;}
+  .kpi-card span{font-family:"DejaVu Sans Mono",monospace;font-size:16px;color:#a09a8e;letter-spacing:0.12em;}
+  .kpi-card strong{font-size:58px;font-weight:900;letter-spacing:-0.03em;color:#f5f2eb;}
+  .kpi-card em{font-style:normal;font-family:"DejaVu Sans Mono",monospace;font-size:18px;font-weight:800;}
+  .kpi-card em.pos{color:#2ee59d;} .kpi-card em.gold{color:#e8b85a;}
+  .ticker-strip{width:100%;overflow:hidden;border-radius:12px;border:1px solid ${accent}66;background:rgba(10,12,16,0.9);padding:12px 0;}
+  .ticker-track{display:flex;gap:34px;white-space:nowrap;font-family:"DejaVu Sans Mono",monospace;font-size:18px;font-weight:800;letter-spacing:0.14em;color:#e8b85a;}
   .bar{position:absolute;bottom:0;left:0;height:6px;background:linear-gradient(90deg,#2ee59d,#e8b85a,${accent});width:0%;}
   .foot{position:absolute;bottom:24px;left:48px;right:48px;display:flex;justify-content:space-between;font-family:"DejaVu Sans Mono",monospace;font-size:16px;color:#8c887e;}
 </style>
@@ -228,6 +279,25 @@ export function buildProceduralAgentScene(params: {
     var sba=document.getElementById('sb-a'), sbb=document.getElementById('sb-b');
     if(sba) sba.style.transform='translateX('+((1-e)*-80).toFixed(1)+'px)';
     if(sbb) sbb.style.transform='translateX('+((1-e)*80).toFixed(1)+'px)';
+    var targets=[94,88,76,42];
+    for(var bi=0;bi<targets.length;bi++){
+      var rb=document.getElementById('rb-'+bi);
+      var rv=document.getElementById('rv-'+bi);
+      var lag=clamp((p-(bi*0.07))/0.72,0,1);
+      var val=targets[bi]*ease(lag);
+      if(rb) rb.style.width=val.toFixed(1)+'%';
+      if(rv) rv.textContent=Math.round(val).toString();
+    }
+    for(var ki=0;ki<3;ki++){
+      var kc=document.getElementById('kc-'+ki);
+      if(kc){
+        var kp=ease(clamp((p-(ki*0.1))/0.55,0,1));
+        kc.style.opacity=kp.toFixed(3);
+        kc.style.transform='translateY('+((1-kp)*30).toFixed(1)+'px)';
+      }
+    }
+    var tt=document.getElementById('ticker-track');
+    if(tt) tt.style.transform='translateX('+(-p*360).toFixed(1)+'px)';
     var bar=document.getElementById('bar'); if(bar) bar.style.width=(p*100).toFixed(1)+'%';
     var tc=document.getElementById('tc'); if(tc) tc.textContent=time.toFixed(1)+'s / '+DUR.toFixed(1)+'s';
   }

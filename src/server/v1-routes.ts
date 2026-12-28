@@ -16,6 +16,7 @@ import {
 import { probeComfyUiStatus, saveComfyConfig } from '../cinema/comfyui-adapter.ts';
 import { buildCinema25dShotHtml, estimateCinemaShot, getCinemaEngineSummary, type CinemaEngine } from '../cinema/router.ts';
 import {
+  ALLOWED_PROCEDURAL_VARIANTS,
   auditAgentSceneCode,
   deleteAgentScene,
   generateAgentSceneWithOptionalAI,
@@ -31,7 +32,29 @@ import { listSavedViralIdeas } from '../core/trends.ts';
 import { generateCopywritingPackage } from '../core/copywriting.ts';
 import { pickSmartArchetype, type ArchetypeId } from '../core/archetypes.ts';
 import { PerfilIdEnum, type PerfilId } from '../core/schemas.ts';
-import { getDiskStatus } from '../core/openclip.ts';
+import { getDiskStatus, getOpenClipStatus } from '../core/openclip.ts';
+
+// Sliding-window in-memory rate limiter for /api/v1/* (protects local CPU & vault endpoints).
+const RATE_BUCKETS = new Map<string, number[]>();
+const RATE_WINDOW_MS = 60_000;
+function checkRateLimit(bucketKey: string, limit: number, now = Date.now()): { ok: boolean; retryAfterSec: number } {
+  const cutoff = now - RATE_WINDOW_MS;
+  const arr = (RATE_BUCKETS.get(bucketKey) || []).filter((ts) => ts > cutoff);
+  if (arr.length >= limit) {
+    const oldest = arr[0] ?? now;
+    const retryAfterSec = Math.max(1, Math.ceil((oldest + RATE_WINDOW_MS - now) / 1000));
+    RATE_BUCKETS.set(bucketKey, arr);
+    return { ok: false, retryAfterSec };
+  }
+  arr.push(now);
+  RATE_BUCKETS.set(bucketKey, arr);
+  if (RATE_BUCKETS.size > 500) {
+    for (const [k, v] of RATE_BUCKETS.entries()) {
+      if (!v.some((ts) => ts > cutoff)) RATE_BUCKETS.delete(k);
+    }
+  }
+  return { ok: true, retryAfterSec: 0 };
+}
 
 export interface V1Context {
   req: IncomingMessage;
@@ -49,7 +72,7 @@ export function buildOpenApiSpec(port: number) {
     openapi: '3.1.0',
     info: {
       title: 'Estúdio 33 Local API',
-      version: '1.0.0',
+      version: '1.1.0',
       description: 'Local-first programmable video studio, Cinema 33 dual-engine router (CPU 2.5D / ComfyUI / Higgsfield BYOK), and sandboxed Agent Code Studio API.',
     },
     servers: [{ url: `http://127.0.0.1:${port}` }],
@@ -61,7 +84,7 @@ export function buildOpenApiSpec(port: number) {
     paths: {
       '/api/v1/health': { get: { summary: 'Studio health and counts' } },
       '/api/v1/cinema/status': { get: { summary: 'Cinema 33 engines status', security: [{ bearerAuth: [] }] } },
-      '/api/v1/cinema/presets': { get: { summary: 'List 30 DOP camera presets', security: [{ bearerAuth: [] }] } },
+      '/api/v1/cinema/presets': { get: { summary: `List ${CAMERA_PRESETS.length} DOP camera presets`, security: [{ bearerAuth: [] }] } },
       '/api/v1/cinema/estimate': { post: { summary: 'Estimate cost for a shot across engines', security: [{ bearerAuth: [] }] } },
       '/api/v1/cinema/cast': { get: { summary: 'List persistent cast/elements' }, post: { summary: 'Create/update persona' } },
       '/api/v1/scenes': { get: { summary: 'List sandboxed agent scenes' }, post: { summary: 'Save audited HTML scene' } },
@@ -71,6 +94,7 @@ export function buildOpenApiSpec(port: number) {
       '/api/v1/scenes/render': { post: { summary: 'Render approved scene to H.264 MP4 via HyperFrames' } },
       '/api/v1/episodes': { get: { summary: 'List rendered episodes' } },
       '/api/v1/trends': { get: { summary: 'List cached Tech & AI viral trends' } },
+      '/api/v1/openclip/styles': { get: { summary: 'List animated OpenClip 9:16 caption themes', security: [{ bearerAuth: [] }] } },
       '/api/v1/copy': { post: { summary: 'Generate 6 CTR-scored titles and SEO description' } },
     },
   };
@@ -123,12 +147,26 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
   const { req, res, pathname, method, csrfToken, db, readJsonBody, sendJson } = ctx;
   if (!pathname.startsWith('/api/v1/')) return false;
 
+  // Hardening headers on every API v1 response
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Cache-Control', 'no-store');
+
+  // Sliding-window rate limiting (stricter for heavy render/preview/key endpoints)
+  const isHeavy = pathname === '/api/v1/scenes/render' || pathname === '/api/v1/scenes/preview' || pathname === '/api/v1/keys';
+  const ip = String(req.socket.remoteAddress || '127.0.0.1');
+  const rl = checkRateLimit(`${ip}:${isHeavy ? 'heavy' : 'std'}`, isHeavy ? 20 : 120);
+  if (!rl.ok) {
+    res.setHeader('Retry-After', String(rl.retryAfterSec));
+    sendJson(res, 429, { error: 'Rate limit exceeded. Please slow down.', retryAfterSec: rl.retryAfterSec });
+    return true;
+  }
+
   // Public loopback endpoints
   if (pathname === '/api/v1/health' && method === 'GET') {
     const disk = getDiskStatus();
     sendJson(res, 200, {
       ok: true,
-      version: '1.0.0',
+      version: '1.1.0',
       storage: { available: disk.available, freeGb: disk.freeGb, totalGb: disk.totalGb, lowSpace: disk.lowSpace },
       counts: { episodes: listEpisodesSummary().length, scenes: listAgentScenes().length, presets: CAMERA_PRESETS.length },
     });
@@ -363,13 +401,15 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const body = await readJsonBody(req);
     const cfg = loadConfig();
     try {
+      const requestedVariant = String(body.variant || 'orbital_hud');
+      const variant: ProceduralVariant = (ALLOWED_PROCEDURAL_VARIANTS as readonly string[]).includes(requestedVariant)
+        ? (requestedVariant as ProceduralVariant)
+        : 'orbital_hud';
       const gen = await generateAgentSceneWithOptionalAI(db, cfg, {
         id: body.id ? String(body.id) : undefined,
         title: String(body.title || 'Procedural Scene'),
         prompt: String(body.prompt || 'Kinetic motion showcase'),
-        variant: (body.variant === 'data_pulse' || body.variant === 'kinetic_quote' || body.variant === 'split_reveal')
-          ? body.variant
-          : ('orbital_hud' as ProceduralVariant),
+        variant,
         cameraPresetId: body.cameraPresetId ? String(body.cameraPresetId) : undefined,
         orientation: body.orientation === 'vertical' ? 'vertical' : 'horizontal',
         durationSec: body.durationSec ? Number(body.durationSec) : 5,
@@ -417,6 +457,13 @@ export async function handleApiV1(ctx: V1Context, port: number): Promise<boolean
     const auth = checkV1Auth(req, csrfToken, 'read');
     if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
     sendJson(res, 200, { ok: true, ideas: listSavedViralIdeas(db, undefined, 12, true) });
+    return true;
+  }
+  if (pathname === '/api/v1/openclip/styles' && method === 'GET') {
+    const auth = checkV1Auth(req, csrfToken, 'read');
+    if (!auth.ok) { sendJson(res, 401, { error: auth.error }); return true; }
+    const st = await getOpenClipStatus();
+    sendJson(res, 200, { ok: true, count: st.captionStyles.length, styles: st.captionStyles });
     return true;
   }
   if (pathname === '/api/v1/copy' && method === 'POST') {
